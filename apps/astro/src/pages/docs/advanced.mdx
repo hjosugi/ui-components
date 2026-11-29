@@ -1,0 +1,145 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 応用パターン
+description: コマンドパレット、ドロワー、並び替え可能な表、カレンダー、ファイル選択。
+---
+
+import {
+  CalendarExample,
+  CommandPaletteExample,
+  DataTableExample,
+  DrawerExample,
+} from "../../components/examples";
+
+# 応用パターン
+
+単体の部品を組み合わせた、少し大きめのパターンです。ここでは操作が必要なものを `client:visible` の React 島として読み込みます。
+
+## Command palette
+
+`Ctrl + K`（macOS は `Cmd + K`）で開きます。検索、矢印キー、Enter、Escape に対応します。
+
+<div class="doc-example">
+  <CommandPaletteExample client:visible />
+</div>
+
+```tsx
+<CommandPalette
+  open={open}
+  onClose={() => setOpen(false)}
+  onSelect={(item) => run(item)}
+  items={[
+    { id: "deploy", label: "デプロイを開始", hint: "production" },
+    { id: "logs", label: "ログを開く", hint: "直近 1 時間" },
+  ]}
+/>
+```
+
+## Drawer
+
+右から開く設定パネルです。`dialog` なので、Escape とフォーカスの閉じ込めはブラウザに任せられます。
+
+<div class="doc-example">
+  <DrawerExample client:visible />
+</div>
+
+```tsx
+<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  title="通知設定"
+  footer={<Button onClick={save}>保存</Button>}
+>
+  <Switch label="メール通知" checked={email} onChange={...} />
+</Drawer>
+```
+
+## DataTable
+
+列見出しを押すと並び替えます。`aria-sort` と数値列の右揃えを備えています。
+
+<div class="doc-example">
+  <DataTableExample client:visible />
+</div>
+
+```tsx
+<DataTable
+  rowKey={(row) => row.id}
+  initialSort={{ key: "updated", direction: "desc" }}
+  columns={[
+    { key: "env", header: "環境", sortable: true },
+    { key: "status", header: "状態", sortable: true, render: (row) => <Badge>{row.status}</Badge> },
+    { key: "minutes", header: "所要時間", align: "end", sortable: true },
+  ]}
+  rows={rows}
+/>
+```
+
+## Calendar
+
+月の移動と日付選択ができます。今日は `aria-current="date"`、選択日は `aria-pressed` で示します。
+
+<div class="doc-example">
+  <CalendarExample client:visible />
+</div>
+
+```tsx
+<Calendar
+  initialYear={2026}
+  initialMonth={10}
+  defaultSelected={selected}
+  onSelect={setSelected}
+/>
+```
+
+## FileDrop
+
+JavaScript なしで見た目だけを再現する場合は、`label` と非表示の `input[type=file]` を組み合わせます。
+
+<div class="doc-example">
+  <label class="uc-dropzone">
+    <span class="uc-dropzone__icon" aria-hidden="true">↑</span>
+    <span class="uc-dropzone__title">ファイルを選択</span>
+    <span class="uc-dropzone__hint">クリックまたはドラッグ &amp; ドロップ</span>
+    <input type="file" class="uc-visually-hidden" multiple accept="image/*,.pdf" />
+  </label>
+</div>
+
+```html
+<label class="uc-dropzone">
+  <span class="uc-dropzone__title">ファイルを選択</span>
+  <span class="uc-dropzone__hint">クリックまたはドラッグ &amp; ドロップ</span>
+  <input type="file" class="uc-visually-hidden" multiple />
+</label>
+```
+
+## Description list
+
+用語と値を対で並べます。狭い幅では 1 列に折り返します。
+
+<div class="doc-example">
+  <dl class="uc-desc">
+    <dt>リリース</dt>
+    <dd>0.8.0（2026年11月29日）</dd>
+    <dt>破壊的変更</dt>
+    <dd>なし</dd>
+    <dt>ロールバック</dt>
+    <dd>タグ 0.7.3 に戻すだけです。</dd>
+  </dl>
+</div>
+
+```html
+<dl class="uc-desc">
+  <dt>リリース</dt>
+  <dd>0.8.0（2026年11月29日）</dd>
+  <dt>破壊的変更</dt>
+  <dd>なし</dd>
+</dl>
+```
+
+## 組み合わせのヒント
+
+- コマンドパレットの項目は、実際の操作名（「デプロイを開始」）にする。装飾のラベルは足さない。
+- ドロワーには設定や補足だけを置き、主操作はページ側に残す。
+- 表の並び替えは、現在の方向を `aria-sort` と矢印の両方で示す。
+- カレンダーは「今日」と「選択中」を別の手がかりで示す。

@@ -44,6 +44,7 @@ nav:
       - フィードバック: feedback.md
       - ナビゲーション: navigation.md
       - レイアウト: layout.md
+      - 応用パターン: advanced.md
 
 markdown_extensions:
   - attr_list

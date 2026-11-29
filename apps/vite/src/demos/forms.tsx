@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
-import { Checkbox, Field, Input, Radio, Select, Slider, Switch, Textarea } from "@ui/react";
+import { Checkbox, Field, FileDrop, Input, Radio, Select, Slider, Switch, Textarea } from "@ui/react";
 import type { Demo } from "./types";
 
 function InputsDemo() {
@@ -68,6 +68,23 @@ function ChoicesDemo() {
           />
         </div>
       </div>
+    </div>
+  );
+}
+
+function FileDropDemo() {
+  const [names, setNames] = useState<string[]>([]);
+
+  return (
+    <div className="uc-stack" style={{ "--uc-stack-gap": "var(--uc-space-3)" } as CSSProperties}>
+      <FileDrop
+        multiple
+        accept="image/*,.pdf"
+        onFiles={(files) => setNames(files.map((file) => file.name))}
+      />
+      <p className="uc-small uc-muted">
+        {names.length > 0 ? `${names.length} 件選択中: ${names.join(", ")}` : "まだファイルは選択されていません。"}
+      </p>
     </div>
   );
 }
@@ -155,5 +172,35 @@ export const formDemos: Demo[] = [
   <input id="volume" type="range" min="0" max="100" value="60" />
   <span class="uc-slider__value" aria-hidden="true">60%</span>
 </div>`,
+  },
+  {
+    id: "file-drop",
+    title: "FileDrop",
+    description: "クリックでもドラッグ & ドロップでも選択できる。選択したファイルは一覧で外せる。",
+    group: "forms",
+    Component: FileDropDemo,
+    code: `import { FileDrop } from "@ui/react";
+
+const [names, setNames] = useState<string[]>([]);
+
+<FileDrop
+  multiple
+  accept="image/*,.pdf"
+  onFiles={(files) => setNames(files.map((file) => file.name))}
+/>`,
+    html: `<label class="uc-dropzone">
+  <span class="uc-dropzone__icon" aria-hidden="true">↑</span>
+  <span class="uc-dropzone__title">ファイルを選択</span>
+  <span class="uc-dropzone__hint">クリックまたはドラッグ & ドロップ</span>
+  <input type="file" class="uc-visually-hidden" multiple accept="image/*,.pdf" />
+</label>
+
+<ul class="uc-file-list">
+  <li class="uc-file">
+    <span class="uc-file__name">screenshot.png</span>
+    <span class="uc-file__size">240 KB</span>
+    <button class="uc-icon-btn uc-icon-btn--sm uc-icon-btn--ghost" aria-label="screenshot.png を削除">×</button>
+  </li>
+</ul>`,
   },
 ];

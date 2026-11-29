@@ -1,13 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   Accordion,
   Avatar,
   Breadcrumb,
   Button,
+  CommandPalette,
   Dropdown,
   Icon,
   IconButton,
+  Kbd,
   Navbar,
   Pagination,
   Rating,
@@ -175,6 +177,45 @@ function OverlaysDemo() {
         <Rating value={rating} onChange={setRating} label="満足度" />
         <span className="uc-small uc-muted">3 以上で「満足」と表示</span>
       </div>
+    </div>
+  );
+}
+
+function CommandDemo() {
+  const [open, setOpen] = useState(false);
+  const [last, setLast] = useState("なし");
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen(true);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div className="uc-stack" style={{ "--uc-stack-gap": "var(--uc-space-3)" } as CSSProperties}>
+      <div className="uc-row">
+        <Button variant="secondary" icon={<Icon name="command" size={16} />} onClick={() => setOpen(true)}>
+          コマンドを開く <Kbd>Ctrl K</Kbd>
+        </Button>
+        <span className="uc-small uc-muted">最後の実行: {last}</span>
+      </div>
+      <CommandPalette
+        open={open}
+        onClose={() => setOpen(false)}
+        onSelect={(item) => setLast(item.label)}
+        items={[
+          { id: "deploy", label: "デプロイを開始", hint: "production", group: "運用" },
+          { id: "logs", label: "ログを開く", hint: "直近 1 時間", group: "運用" },
+          { id: "invite", label: "メンバーを招待", hint: "メール", group: "チーム" },
+          { id: "settings", label: "設定を開く", group: "設定", keywords: "preferences" },
+          { id: "theme", label: "テーマを切り替える", group: "設定" },
+        ]}
+      />
     </div>
   );
 }
@@ -347,5 +388,38 @@ export const navigationDemos: Demo[] = [
 <div class="uc-rating" role="group" aria-label="満足度: 3 / 5">
   <button class="uc-rating__star" aria-pressed="true" aria-label="3 / 5">★</button>
 </div>`,
+  },
+  {
+    id: "command-palette",
+    title: "Command palette",
+    description: "Ctrl + K で開く検索付きコマンド一覧。矢印キー・Enter・Escape に対応する。",
+    group: "navigation",
+    Component: CommandDemo,
+    code: `import { Button, CommandPalette, Kbd } from "@ui/react";
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>
+  コマンドを開く <Kbd>Ctrl K</Kbd>
+</Button>
+
+<CommandPalette
+  open={open}
+  onClose={() => setOpen(false)}
+  onSelect={(item) => run(item)}
+  items={[
+    { id: "deploy", label: "デプロイを開始", hint: "production" },
+    { id: "logs", label: "ログを開く", hint: "直近 1 時間" },
+  ]}
+/>`,
+    html: `<dialog class="uc-command" aria-labelledby="command-title">
+  <h2 class="uc-visually-hidden" id="command-title">コマンドパレット</h2>
+  <div class="uc-command__search">
+    <input class="uc-command__input" role="combobox" aria-label="コマンドを検索" aria-expanded="true" aria-controls="command-list" />
+  </div>
+  <ul class="uc-command__list" id="command-list" role="listbox">
+    <li><button class="uc-command__item" role="option" aria-selected="true">デプロイを開始<span class="uc-command__hint">production</span></button></li>
+  </ul>
+</dialog>`,
   },
 ];

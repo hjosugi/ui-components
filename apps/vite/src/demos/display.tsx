@@ -10,6 +10,9 @@ import {
   CardFooter,
   CardHeader,
   Chip,
+  Calendar,
+  DataTable,
+  DescriptionList,
   Icon,
   Kbd,
   Sparkline,
@@ -175,6 +178,72 @@ function TimelineDemo() {
         { time: "11月29日 11:05", title: "デザイン確認が完了", body: "コントラストと文字サイズを確認済み。" },
         { time: "11月29日 14:20", title: "main にマージ", body: "自動デプロイが開始されます。" },
       ]}
+    />
+  );
+}
+
+interface Deployment {
+  id: string;
+  env: string;
+  commit: string;
+  status: "成功" | "実行中" | "失敗";
+  minutes: number;
+  updated: string;
+}
+
+const deployments: Deployment[] = [
+  { id: "1", env: "production", commit: "e970d86", status: "成功", minutes: 134, updated: "11-29 14:20" },
+  { id: "2", env: "staging", commit: "357cfdf", status: "成功", minutes: 108, updated: "11-29 12:05" },
+  { id: "3", env: "preview", commit: "7e8aa35", status: "実行中", minutes: 0, updated: "11-29 15:40" },
+  { id: "4", env: "nightly", commit: "4305a75", status: "失敗", minutes: 52, updated: "11-29 03:10" },
+  { id: "5", env: "docs", commit: "58a79a9", status: "成功", minutes: 41, updated: "11-29 09:00" },
+];
+
+function CalendarDemo() {
+  const [selected, setSelected] = useState("2026-11-29");
+
+  return (
+    <div className="uc-stack" style={{ "--uc-stack-gap": "var(--uc-space-3)" } as CSSProperties}>
+      <Calendar initialYear={2026} initialMonth={10} defaultSelected={selected} onSelect={setSelected} />
+      <p className="uc-small uc-muted">選択中: {selected}</p>
+    </div>
+  );
+}
+
+function DescriptionDemo() {
+  return (
+    <DescriptionList
+      items={[
+        { term: "リリース", description: "0.8.0（2026年11月29日）" },
+        { term: "対象", description: "ナビゲーションとフォーム部品" },
+        { term: "破壊的変更", description: "なし" },
+        { term: "ロールバック", description: "タグ 0.7.3 に戻すだけです。" },
+      ]}
+    />
+  );
+}
+
+function DataTableDemo() {
+  return (
+    <DataTable<Deployment>
+      caption="直近のデプロイ（見出しを押すと並び替え）"
+      rowKey={(row) => row.id}
+      initialSort={{ key: "updated", direction: "desc" }}
+      columns={[
+        { key: "env", header: "環境", sortable: true },
+        { key: "commit", header: "コミット", render: (row) => <code>{row.commit}</code> },
+        {
+          key: "status",
+          header: "状態",
+          sortable: true,
+          render: (row) => (
+            <Badge tone={row.status === "成功" ? "success" : row.status === "実行中" ? "warning" : "danger"}>{row.status}</Badge>
+          ),
+        },
+        { key: "minutes", header: "所要時間", align: "end", sortable: true, render: (row) => (row.minutes ? `${row.minutes}s` : "—") },
+        { key: "updated", header: "更新", sortable: true },
+      ]}
+      rows={deployments}
     />
   );
 }
@@ -353,5 +422,87 @@ export const displayDemos: Demo[] = [
     <p class="uc-timeline__body">2 名に通知しました。</p>
   </li>
 </ol>`,
+  },
+  {
+    id: "calendar",
+    title: "Calendar",
+    description: "月の移動と日付選択。今日は aria-current、選択日は aria-pressed で示す。",
+    group: "display",
+    Component: CalendarDemo,
+    code: `import { Calendar } from "@ui/react";
+
+const [selected, setSelected] = useState("2026-11-29");
+
+<Calendar
+  initialYear={2026}
+  initialMonth={10}
+  defaultSelected={selected}
+  onSelect={setSelected}
+/>`,
+    html: `<div class="uc-calendar" aria-label="カレンダー">
+  <div class="uc-calendar__head">
+    <button class="uc-icon-btn uc-icon-btn--sm" aria-label="前の月">‹</button>
+    <h3 class="uc-calendar__title">2026年 11月</h3>
+    <button class="uc-icon-btn uc-icon-btn--sm" aria-label="次の月">›</button>
+  </div>
+  <div class="uc-calendar__grid">
+    <span class="uc-calendar__dow" aria-hidden="true">日</span>
+    <span class="uc-calendar__dow" aria-hidden="true">月</span>
+    <!-- … 火〜土 … -->
+    <button class="uc-calendar__day" aria-current="date" aria-label="2026年11月29日">29</button>
+  </div>
+</div>`,
+  },
+  {
+    id: "description-list",
+    title: "Description list",
+    description: "用語と値を対で並べる。狭い幅では 1 列に折り返す。",
+    group: "display",
+    Component: DescriptionDemo,
+    code: `import { DescriptionList } from "@ui/react";
+
+<DescriptionList
+  items={[
+    { term: "リリース", description: "0.8.0（2026年11月29日）" },
+    { term: "破壊的変更", description: "なし" },
+  ]}
+/>`,
+    html: `<dl class="uc-desc">
+  <dt>リリース</dt>
+  <dd>0.8.0（2026年11月29日）</dd>
+  <dt>破壊的変更</dt>
+  <dd>なし</dd>
+</dl>`,
+  },
+  {
+    id: "data-table",
+    title: "DataTable",
+    description: "列見出しで並び替え。aria-sort と数値の右揃えを備える。",
+    group: "display",
+    Component: DataTableDemo,
+    code: `import { Badge, DataTable } from "@ui/react";
+
+<DataTable
+  rowKey={(row) => row.id}
+  initialSort={{ key: "updated", direction: "desc" }}
+  columns={[
+    { key: "env", header: "環境", sortable: true },
+    { key: "status", header: "状態", sortable: true, render: (row) => <Badge tone="success">{row.status}</Badge> },
+    { key: "minutes", header: "所要時間", align: "end", sortable: true },
+  ]}
+  rows={rows}
+/>`,
+    html: `<div class="uc-table-wrap">
+  <table class="uc-table">
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="ascending">
+          <button class="uc-table__sort" data-sorted="true">環境<span class="uc-table__sort-icon" aria-hidden="true">↑</span></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody><tr><td>production</td></tr></tbody>
+  </table>
+</div>`,
   },
 ];

@@ -4,13 +4,25 @@
   import Modal from "./lib/Modal.svelte";
   import Dropdown from "./lib/Dropdown.svelte";
   import Rating from "./lib/Rating.svelte";
+  import Calendar from "./lib/Calendar.svelte";
+  import CommandPalette from "./lib/CommandPalette.svelte";
+  import Drawer from "./lib/Drawer.svelte";
+  import FileDrop from "./lib/FileDrop.svelte";
 
   const groups = [
     { id: "actions", label: "アクション", items: ["Button", "IconButton", "Dropdown"] },
-    { id: "forms", label: "フォーム", items: ["Input / Field", "Checkbox / Switch", "Slider"] },
-    { id: "display", label: "表示", items: ["Badge / Chip / Kbd", "Avatar", "Card", "Stat / Sparkline", "Table", "Timeline"] },
-    { id: "feedback", label: "フィードバック", items: ["Alert", "Toast", "Progress / Skeleton", "Modal"] },
-    { id: "navigation", label: "ナビゲーション", items: ["Tabs", "Accordion", "Breadcrumb / Pagination", "Stepper / Segmented", "Rating / Tooltip"] },
+    { id: "forms", label: "フォーム", items: ["Input / Field", "Checkbox / Switch", "Slider", "FileDrop"] },
+    {
+      id: "display",
+      label: "表示",
+      items: ["Badge / Chip / Kbd", "Avatar", "Card", "Stat / Sparkline", "Table", "Timeline", "Calendar", "Description list", "DataTable"],
+    },
+    { id: "feedback", label: "フィードバック", items: ["Alert", "Toast", "Progress / Skeleton", "Modal", "Drawer"] },
+    {
+      id: "navigation",
+      label: "ナビゲーション",
+      items: ["Tabs", "Accordion", "Breadcrumb / Pagination", "Stepper / Segmented", "Rating / Tooltip", "Command palette"],
+    },
     { id: "layout", label: "レイアウト", items: ["Card grid", "Footer"] },
   ];
 
@@ -26,6 +38,44 @@
   let toastOpen = $state(true);
   let modalOpen = $state(false);
   let lastAction = $state("なし");
+  let drawerOpen = $state(false);
+  let emailNotify = $state(true);
+  let commandOpen = $state(false);
+  let lastCommand = $state("なし");
+  let sortKey = $state<"env" | "status" | "minutes" | "updated">("updated");
+  let sortDir = $state<"asc" | "desc">("desc");
+
+  type Deploy = { id: string; env: string; status: "成功" | "実行中" | "失敗"; minutes: number; updated: string };
+  const deployRows: Deploy[] = [
+    { id: "1", env: "production", status: "成功", minutes: 134, updated: "11-29 14:20" },
+    { id: "2", env: "staging", status: "成功", minutes: 108, updated: "11-29 12:05" },
+    { id: "3", env: "preview", status: "実行中", minutes: 0, updated: "11-29 15:40" },
+    { id: "4", env: "nightly", status: "失敗", minutes: 52, updated: "11-29 03:10" },
+  ];
+
+  const deployColumns: { key: "env" | "status" | "minutes" | "updated"; label: string }[] = [
+    { key: "env", label: "環境" },
+    { key: "status", label: "状態" },
+    { key: "minutes", label: "所要時間" },
+    { key: "updated", label: "更新" },
+  ];
+
+  const sortedDeploys = $derived(
+    [...deployRows].sort((a, b) => {
+      const left = a[sortKey];
+      const right = b[sortKey];
+      const result = typeof left === "number" && typeof right === "number" ? left - right : String(left).localeCompare(String(right), "ja");
+      return sortDir === "asc" ? result : -result;
+    }),
+  );
+
+  function sortBy(key: "env" | "status" | "minutes" | "updated") {
+    if (key === sortKey) sortDir = sortDir === "asc" ? "desc" : "asc";
+    else {
+      sortKey = key;
+      sortDir = "asc";
+    }
+  }
 
   const filtered = $derived(
     groups
@@ -53,6 +103,37 @@
   <button class="uc-btn uc-btn--ghost" type="button" onclick={() => (modalOpen = false)}>キャンセル</button>
   <button class="uc-btn uc-btn--danger" type="button" onclick={() => (modalOpen = false)}>削除する</button>
 {/snippet}
+
+{#snippet drawerBody()}
+  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-4)">
+    <p class="uc-muted">受け取る通知の種類を選びます。設定はこの端末に保存されます。</p>
+    <label class="uc-switch">
+      <input type="checkbox" role="switch" bind:checked={emailNotify} />
+      <span class="uc-switch__track" aria-hidden="true"></span>
+      <span>メール通知</span>
+    </label>
+    <dl class="uc-desc">
+      <dt>送信元</dt>
+      <dd>notifications@example.com</dd>
+      <dt>頻度</dt>
+      <dd>重要な更新のみ</dd>
+    </dl>
+  </div>
+{/snippet}
+
+{#snippet drawerFooter()}
+  <button class="uc-btn uc-btn--ghost" type="button" onclick={() => (drawerOpen = false)}>キャンセル</button>
+  <button class="uc-btn" type="button" onclick={() => (drawerOpen = false)}>保存</button>
+{/snippet}
+
+<svelte:window
+  onkeydown={(event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      commandOpen = true;
+    }
+  }}
+/>
 
 <div class="app">
   <a class="uc-skip-link" href="#main">本文へ</a>
@@ -224,6 +305,18 @@
                   </div>
                 </div>
               </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">FileDrop</h3>
+                    <p class="demo__desc">クリックでもドラッグ & ドロップでも選択できる。選んだファイルは一覧で外せる。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <FileDrop multiple accept="image/*,.pdf" />
+                </div>
+              </article>
             {:else if group.id === "display"}
               <article class="demo">
                 <div class="demo__head">
@@ -290,6 +383,71 @@
                   </div>
                 </div>
               </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Calendar / Description list / DataTable</h3>
+                    <p class="demo__desc">日付選択、用語の対、列の並び替え。どれも $state と $derived だけで動く。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-5)">
+                    <Calendar initialYear={2026} initialMonth={10} defaultSelected="2026-11-29" />
+                    <dl class="uc-desc">
+                      <dt>リリース</dt>
+                      <dd>0.8.0（2026年11月29日）</dd>
+                      <dt>破壊的変更</dt>
+                      <dd>なし</dd>
+                      <dt>ロールバック</dt>
+                      <dd>タグ 0.7.3 に戻すだけです。</dd>
+                    </dl>
+                    <div class="uc-table-wrap">
+                      <table class="uc-table">
+                        <caption>直近のデプロイ（見出しを押すと並び替え）</caption>
+                        <thead>
+                          <tr>
+                            {#each deployColumns as column (column.key)}
+                              <th
+                                scope="col"
+                                class:uc-table__num={column.key === "minutes"}
+                                aria-sort={sortKey === column.key ? (sortDir === "asc" ? "ascending" : "descending") : undefined}
+                              >
+                                <button
+                                  class="uc-table__sort"
+                                  type="button"
+                                  data-sorted={sortKey === column.key ? "true" : undefined}
+                                  onclick={() => sortBy(column.key)}
+                                >
+                                  {column.label}
+                                  <span class="uc-table__sort-icon" aria-hidden="true">{sortKey === column.key ? (sortDir === "asc" ? "↑" : "↓") : "↕"}</span>
+                                </button>
+                              </th>
+                            {/each}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {#each sortedDeploys as row (row.id)}
+                            <tr>
+                              <td>{row.env}</td>
+                              <td>
+                                <span
+                                  class="uc-badge"
+                                  class:uc-badge--success={row.status === "成功"}
+                                  class:uc-badge--warning={row.status === "実行中"}
+                                  class:uc-badge--danger={row.status === "失敗"}
+                                >{row.status}</span>
+                              </td>
+                              <td class="uc-table__num">{row.minutes ? `${row.minutes}s` : "—"}</td>
+                              <td>{row.updated}</td>
+                            </tr>
+                          {/each}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </article>
             {:else if group.id === "feedback"}
               <article class="demo">
                 <div class="demo__head">
@@ -335,6 +493,18 @@
                       <span class="uc-skeleton" style="width: 70%" aria-hidden="true"></span>
                     </div>
                   </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Drawer</h3>
+                    <p class="demo__desc">右から開く設定パネル。dialog なので Escape とフォーカスの閉じ込めはブラウザ標準。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <button class="uc-btn" type="button" onclick={() => (drawerOpen = true)}>通知設定を開く</button>
                 </div>
               </article>
             {:else if group.id === "navigation"}
@@ -409,6 +579,23 @@
                   </div>
                 </div>
               </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Command palette</h3>
+                    <p class="demo__desc">Ctrl + K で開く検索付きコマンド一覧。矢印キー・Enter・Escape に対応する。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-row">
+                    <button class="uc-btn uc-btn--secondary" type="button" onclick={() => (commandOpen = true)}>
+                      コマンドを開く <kbd class="uc-kbd">Ctrl K</kbd>
+                    </button>
+                    <span class="uc-small uc-muted">最後の実行: {lastCommand}</span>
+                  </div>
+                </div>
+              </article>
             {:else if group.id === "layout"}
               <article class="demo">
                 <div class="demo__head">
@@ -472,3 +659,14 @@
 </div>
 
 <Modal bind:open={modalOpen} title="このプロジェクトを削除しますか？" body={modalBody} footer={modalFooter} />
+<Drawer bind:open={drawerOpen} title="通知設定" body={drawerBody} footer={drawerFooter} />
+<CommandPalette
+  bind:open={commandOpen}
+  items={[
+    { id: "deploy", label: "デプロイを開始", hint: "production" },
+    { id: "logs", label: "ログを開く", hint: "直近 1 時間" },
+    { id: "invite", label: "メンバーを招待", hint: "メール" },
+    { id: "settings", label: "設定を開く" },
+  ]}
+  onselect={(item) => (lastCommand = item.label)}
+/>

@@ -3,12 +3,15 @@ import type { CSSProperties } from "react";
 import {
   Alert,
   Button,
+  DescriptionList,
+  Drawer,
   EmptyState,
   Icon,
   Modal,
   Progress,
   Skeleton,
   Spinner,
+  Switch,
   Toast,
   ToastStack,
 } from "@ui/react";
@@ -133,6 +136,45 @@ function EmptyDemo() {
         </>
       }
     />
+  );
+}
+
+function DrawerDemo() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState(true);
+  const [push, setPush] = useState(false);
+
+  return (
+    <>
+      <Button icon={<Icon name="settings" size={16} />} onClick={() => setOpen(true)}>
+        通知設定を開く
+      </Button>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title="通知設定"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              キャンセル
+            </Button>
+            <Button onClick={() => setOpen(false)}>保存</Button>
+          </>
+        }
+      >
+        <div className="uc-stack" style={{ "--uc-stack-gap": "var(--uc-space-4)" } as CSSProperties}>
+          <p className="uc-muted">受け取る通知の種類を選びます。設定はこの端末に保存されます。</p>
+          <Switch label="メール通知" checked={email} onChange={(event) => setEmail(event.target.checked)} />
+          <Switch label="プッシュ通知" checked={push} onChange={(event) => setPush(event.target.checked)} />
+          <DescriptionList
+            items={[
+              { term: "送信元", description: "notifications@example.com" },
+              { term: "頻度", description: "重要な更新のみ" },
+            ]}
+          />
+        </div>
+      </Drawer>
+    </>
   );
 }
 
@@ -267,5 +309,41 @@ const [open, setOpen] = useState(false);
     <button class="uc-btn">リポジトリを接続</button>
   </div>
 </div>`,
+  },
+  {
+    id: "drawer",
+    title: "Drawer",
+    description: "右から開く設定パネル。dialog なので Escape とフォーカスの閉じ込めはブラウザ標準。",
+    group: "feedback",
+    Component: DrawerDemo,
+    code: `import { Button, Drawer, Switch } from "@ui/react";
+
+<Button onClick={() => setOpen(true)}>通知設定を開く</Button>
+
+<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  title="通知設定"
+  footer={
+    <>
+      <Button variant="ghost" onClick={() => setOpen(false)}>キャンセル</Button>
+      <Button onClick={() => setOpen(false)}>保存</Button>
+    </>
+  }
+>
+  <Switch label="メール通知" checked={email} onChange={...} />
+  <Switch label="プッシュ通知" checked={push} onChange={...} />
+</Drawer>`,
+    html: `<dialog class="uc-drawer" aria-labelledby="drawer-title">
+  <div class="uc-drawer__header">
+    <h2 class="uc-drawer__title" id="drawer-title">通知設定</h2>
+    <button class="uc-icon-btn uc-icon-btn--sm uc-icon-btn--ghost" aria-label="閉じる">×</button>
+  </div>
+  <div class="uc-drawer__body">…</div>
+  <div class="uc-drawer__footer">
+    <button class="uc-btn uc-btn--ghost">キャンセル</button>
+    <button class="uc-btn">保存</button>
+  </div>
+</dialog>`,
   },
 ];

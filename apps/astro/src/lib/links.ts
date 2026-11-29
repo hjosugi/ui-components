@@ -32,6 +32,7 @@ export const docsGroups = [
       { label: "フィードバック", href: `${docsBase}feedback/` },
       { label: "ナビゲーション", href: `${docsBase}navigation/` },
       { label: "レイアウト", href: `${docsBase}layout/` },
+      { label: "応用パターン", href: `${docsBase}advanced/` },
     ],
   },
 ];

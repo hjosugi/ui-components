@@ -1,6 +1,6 @@
 # ui-components
 
-同じデザイントークンと CSS を使って、UI 部品を **4 つの作り方**で試すカタログです。React アプリにも、静的な HTML ページにも、Markdown のドキュメントにも同じ見た目を持ち込めます。
+同じデザイントークンと CSS を使って、UI 部品を **4 つの作り方**で試すカタログです。30 の作例を収録しています。React アプリにも、静的な HTML ページにも、Markdown のドキュメントにも同じ見た目を持ち込めます。
 
 - デモ: <https://hjosugi.github.io/ui-components/>
 - React カタログ: <https://hjosugi.github.io/ui-components/vite/>
@@ -22,10 +22,10 @@
 | 分類 | 部品 |
 | --- | --- |
 | アクション | Button, IconButton |
-| フォーム | Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider |
-| 表示 | Badge, Chip, Kbd, Avatar, Card, Stat, Sparkline, Table, Timeline |
-| フィードバック | Alert, Toast, Progress, Spinner, Skeleton, Modal, EmptyState |
-| ナビゲーション | Tabs, Accordion, Breadcrumb, Pagination, Navbar, Stepper, Segmented, Rating, Dropdown, Tooltip |
+| フォーム | Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, FileDrop |
+| 表示 | Badge, Chip, Kbd, Avatar, Card, Stat, Sparkline, Table, DataTable, Timeline, Calendar, DescriptionList |
+| フィードバック | Alert, Toast, Progress, Spinner, Skeleton, Modal, Drawer, EmptyState |
+| ナビゲーション | Tabs, Accordion, Breadcrumb, Pagination, Navbar, Stepper, Segmented, Rating, Dropdown, Tooltip, CommandPalette |
 | レイアウト | Container, PageHeader, Section, Footer |
 
 ## 構成
@@ -87,6 +87,8 @@ public/
 ```sh
 pnpm typecheck
 ```
+
+`pnpm build` の最後に `scripts/check-site.mjs` が、HTML の内部リンクと CSS の `url()` / `@import` を検査します。
 
 ## デザイン方針
 

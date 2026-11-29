@@ -8,10 +8,11 @@
     "dev": "pnpm --filter @ui/vite dev",
     "dev:astro": "pnpm --filter @ui/astro dev",
     "dev:mkdocs": "pnpm --filter @ui/mkdocs dev",
-    "build": "pnpm --filter @ui/styles --filter @ui/react build && pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && pnpm --filter @ui/mkdocs build && node scripts/assemble.mjs",
+    "build": "pnpm --filter @ui/styles --filter @ui/react build && pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && pnpm --filter @ui/mkdocs build && node scripts/assemble.mjs && node scripts/check-site.mjs",
     "build:fast": "pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && node scripts/assemble.mjs",
     "typecheck": "pnpm -r typecheck",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "engines": {
     "node": ">=20"
