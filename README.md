@@ -82,10 +82,11 @@ public/
   mkdocs/         MkDocs ドキュメント
 ```
 
-型チェック:
+型チェックとテスト:
 
 ```sh
 pnpm typecheck
+pnpm test   # React 部品の挙動 + axe による WCAG A/AA 検査
 ```
 
 `pnpm build` の最後に `scripts/check-site.mjs` が、HTML の内部リンクと CSS の `url()` / `@import` を検査します。

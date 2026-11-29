@@ -41,6 +41,12 @@ jobs:
       - name: Install MkDocs
         run: pip install -r apps/mkdocs/requirements.txt
 
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test components
+        run: pnpm test
+
       - name: Build all patterns
         run: pnpm build
 

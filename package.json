@@ -12,9 +12,10 @@
     "build:fast": "pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && node scripts/assemble.mjs",
     "typecheck": "pnpm -r typecheck",
     "preview": "node scripts/serve.mjs",
-    "check:site": "node scripts/check-site.mjs"
+    "check:site": "node scripts/check-site.mjs",
+    "test": "pnpm --filter @ui/react test"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   }
 }

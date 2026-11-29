@@ -26,7 +26,7 @@ export function Alert({ tone = "info", title, children, icon, onClose, closeLabe
     <div className={cx("uc-alert", `uc-alert--${tone}`, className)} role={tone === "danger" ? "alert" : "status"}>
       {icon === null ? null : <span className="uc-alert__icon">{icon ?? <Icon name={toneIcon[tone]} size={18} />}</span>}
       <div className="uc-alert__body">
-        {title ? <h3 className="uc-alert__title">{title}</h3> : null}
+        {title ? <p className="uc-alert__title">{title}</p> : null}
         {children}
       </div>
       {onClose ? (
