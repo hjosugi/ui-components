@@ -1,0 +1,17 @@
+{
+  "name": "@ui/styles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.css",
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./components.css": "./src/components.css",
+    "./src/*": "./src/*",
+    "./index.css": "./src/index.css"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('styles are plain CSS; nothing to build')\""
+  }
+}

@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { FormExample, ModalExample, TabsExample } from "../components/examples";
+import { docsBase, patterns } from "../lib/links";
+---
+
+<BaseLayout
+  title="UI Components — Astro + React + MDX"
+  description="Astro の静的出力に React の島を載せた部品カタログ。MDX でドキュメントを書けます。"
+>
+  <div class="home">
+    <header class="home-hero">
+      <p class="uc-eyebrow">パターン 2 ・ Astro + React + MDX</p>
+      <h1>UI Components</h1>
+      <p class="home-hero__lead">
+        ほぼすべての部品を静的 HTML として出力し、操作が必要なところだけ React の島として読み込みます。ドキュメントは
+        MDX なので、説明と実物のコンポーネントを同じファイルに置けます。
+      </p>
+      <div class="uc-row">
+        <span class="uc-badge uc-badge--success">静的 HTML が既定</span>
+        <span class="uc-badge">client:visible の島</span>
+        <span class="uc-badge">MDX ドキュメント</span>
+      </div>
+      <div class="uc-row">
+        <a class="uc-btn" href={docsBase}>ドキュメントを開く</a>
+        <a class="uc-btn uc-btn--secondary" href={`${docsBase}usage/`}>使い方</a>
+      </div>
+    </header>
+
+    <section class="home-section" aria-labelledby="about-astro">
+      <h2 id="about-astro">このパターンで分かること</h2>
+      <dl class="pattern-list">
+        <div>
+          <dt>静的出力</dt>
+          <dd>部品はビルド時に HTML へ変換されます。画像や本文は JavaScript なしで表示されます。</dd>
+        </div>
+        <div>
+          <dt>部分的な操作</dt>
+          <dd>タブ・モーダル・入力プレビューだけを client:visible で読み込み、初期表示のコストを抑えます。</dd>
+        </div>
+        <div>
+          <dt>MDX</dt>
+          <dd>見出し・表・コードブロックと実例を 1 つのファイルに書き、そのまま静的ページになります。</dd>
+        </div>
+        <div>
+          <dt>共有スタイル</dt>
+          <dd>packages/styles の CSS 変数と uc- クラスを、他の 3 パターンとそのまま共有します。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="home-section" aria-labelledby="preview">
+      <h2 id="preview">部品プレビュー</h2>
+      <p>下の例はビルド時に HTML 化されます。タブ・入力・モーダルだけがクライアントで動きます。</p>
+
+      <div class="example-split">
+        <div class="example-panel">
+          <p class="uc-eyebrow">静的</p>
+          <div class="uc-row">
+            <button class="uc-btn">保存</button>
+            <button class="uc-btn uc-btn--secondary">下書き</button>
+            <button class="uc-btn uc-btn--ghost">取消</button>
+          </div>
+          <div class="uc-row">
+            <span class="uc-badge uc-badge--success"><span class="uc-badge__dot" aria-hidden="true"></span>稼働中</span>
+            <span class="uc-badge uc-badge--warning">保留</span>
+            <span class="uc-badge uc-badge--danger">失敗</span>
+          </div>
+          <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-2)">
+            <span class="uc-small uc-muted">アップロード 64%</span>
+            <div class="uc-progress" role="progressbar" aria-label="アップロード" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+              <div class="uc-progress__bar" style="width: 64%"></div>
+            </div>
+          </div>
+          <div class="uc-alert uc-alert--info" role="status">
+            <span class="uc-alert__icon" aria-hidden="true">i</span>
+            <div class="uc-alert__body">
+              <h3 class="uc-alert__title">静的でも状態は伝わる</h3>
+              <p>色だけでなく見出しとアイコンで種類を示します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-panel">
+          <p class="uc-eyebrow">React の島</p>
+          <TabsExample client:visible />
+          <ModalExample client:visible />
+        </div>
+      </div>
+
+      <div class="example-split">
+        <div class="example-panel">
+          <p class="uc-eyebrow">フォーム</p>
+          <FormExample client:visible />
+        </div>
+        <div class="example-panel">
+          <p class="uc-eyebrow">表示</p>
+          <article class="uc-card">
+            <div class="uc-card__header">
+              <div>
+                <h3 class="uc-card__title">週次リリース 0.8</h3>
+                <p class="uc-card__subtitle">11月29日 10:00</p>
+              </div>
+              <span class="uc-badge uc-badge--accent">予定</span>
+            </div>
+            <div class="uc-card__body">
+              <ol class="uc-timeline">
+                <li class="uc-timeline__item">
+                  <span class="uc-timeline__time">09:40</span>
+                  <p class="uc-timeline__title">レビュー依頼</p>
+                  <p class="uc-timeline__body">2 名に通知しました。</p>
+                </li>
+                <li class="uc-timeline__item">
+                  <span class="uc-timeline__time">14:20</span>
+                  <p class="uc-timeline__title">main にマージ</p>
+                  <p class="uc-timeline__body">デプロイを開始します。</p>
+                </li>
+              </ol>
+            </div>
+            <div class="uc-card__footer">
+              <button class="uc-btn uc-btn--secondary uc-btn--sm">差分を見る</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="example-panel">
+        <p class="uc-eyebrow">テーブル</p>
+        <div class="uc-table-wrap">
+          <table class="uc-table uc-table--striped">
+            <caption>直近のデプロイ</caption>
+            <thead>
+              <tr>
+                <th scope="col">環境</th>
+                <th scope="col">状態</th>
+                <th scope="col" class="uc-table__num">所要時間</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>production</td>
+                <td><span class="uc-badge uc-badge--success">成功</span></td>
+                <td class="uc-table__num">2m 14s</td>
+              </tr>
+              <tr>
+                <td>preview</td>
+                <td><span class="uc-badge uc-badge--warning">実行中</span></td>
+                <td class="uc-table__num">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="next">
+      <h2 id="next">次に読む</h2>
+      <div class="uc-row">
+        {
+          patterns
+            .filter((pattern) => !pattern.current)
+            .map((pattern) => (
+              <a class="uc-btn uc-btn--secondary" href={pattern.href}>
+                {pattern.label} パターン
+              </a>
+            ))
+        }
+        <a class="uc-btn uc-btn--ghost" href="https://github.com/hjosugi/ui-components">
+          GitHub
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import DocsNav from "../components/DocsNav.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={`${title} — UI Components`} description={description}>
+  <div class="docs-layout">
+    <aside class="docs-side">
+      <DocsNav />
+    </aside>
+    <article class="docs-content uc-prose">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>

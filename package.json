@@ -1,0 +1,19 @@
+{
+  "name": "ui-components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UI components gallery in three patterns: Astro + React + MDX, Vite React SPA, and MkDocs Material.",
+  "scripts": {
+    "dev": "pnpm --filter @ui/vite dev",
+    "dev:astro": "pnpm --filter @ui/astro dev",
+    "dev:mkdocs": "pnpm --filter @ui/mkdocs dev",
+    "build": "pnpm --filter @ui/styles --filter @ui/react build && pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && pnpm --filter @ui/mkdocs build && node scripts/assemble.mjs",
+    "build:fast": "pnpm --filter @ui/vite build && pnpm --filter @ui/astro build && pnpm --filter @ui/svelte build && node scripts/assemble.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

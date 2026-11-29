@@ -1,0 +1,65 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 概要
+description: UI Components の目的と 4 つのパターンの関係。
+---
+
+# 概要
+
+同じデザイントークンと CSS を使って、4 つの構成で同じ部品を表示するサンプル集です。どれか 1 つを選ぶためではなく、用途に合わせて組み合わせることを想定しています。
+
+| パターン | 得意なこと | このサイト |
+| --- | --- | --- |
+| Vite + React | 状態を持つ部品カタログ、コード例の切り替え | `/vite/` |
+| Astro + React + MDX | 静的配信、文書と実物の同居 | このページ |
+| MkDocs Material | Markdown だけで書く運用ドキュメント | `/mkdocs/` |
+| Svelte 5 | コンパイラと Runes で書く同じ見た目 | `/svelte/` |
+
+## 部品一覧
+
+| 分類 | 部品 |
+| --- | --- |
+| アクション | Button, IconButton |
+| フォーム | Field, Input, Textarea, Select, Checkbox, Radio, Switch, Slider |
+| 表示 | Badge, Chip, Kbd, Avatar, Card, Stat, Sparkline, Table, Timeline |
+| フィードバック | Alert, Toast, Progress, Spinner, Skeleton, Modal, EmptyState |
+| ナビゲーション | Tabs, Accordion, Breadcrumb, Pagination, Navbar, Stepper, Segmented, Rating, Dropdown, Tooltip |
+| レイアウト | Container, PageHeader, Section, Footer |
+
+## 構成
+
+```text
+packages/styles   CSS 変数と uc- クラス
+packages/react    React 実装
+apps/vite         Vite + React カタログ
+apps/astro        Astro + MDX ドキュメント
+apps/mkdocs       MkDocs Material ドキュメント
+apps/svelte       Svelte 5 カタログ
+```
+
+<div class="doc-example">
+  <p class="doc-example__label">最小の使い方</p>
+
+```tsx
+import "@ui/styles/index.css";
+import { Button, Card, CardBody } from "@ui/react";
+
+export function Panel() {
+  return (
+    <Card>
+      <CardBody>
+        <Button>保存</Button>
+      </CardBody>
+    </Card>
+  );
+}
+```
+
+</div>
+
+## 方針
+
+- 文字サイズは大見出し 1.75rem、節見出し 1.25rem、本文 1rem、補足 0.875rem の 4 段だけ。
+- 色は CSS 変数で定義し、ライト・ダークの両方で 4.5:1 以上のコントラストを保つ。
+- 状態は色だけでなく、見出し・アイコン・形でも示す。
+- 操作が必要な部品はネイティブ要素（button、input、details、dialog）を土台にする。

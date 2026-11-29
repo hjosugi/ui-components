@@ -1,0 +1,24 @@
+---
+import { docsGroups } from "../lib/links";
+
+const pathname = Astro.url.pathname;
+---
+
+<nav class="docs-nav" aria-label="ドキュメント">
+  {
+    docsGroups.map((group) => (
+      <div class="docs-nav__group">
+        <p class="docs-nav__title">{group.title}</p>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</nav>

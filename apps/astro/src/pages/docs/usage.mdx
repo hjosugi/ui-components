@@ -1,0 +1,85 @@
+---
+layout: ../../layouts/DocLayout.astro
+title: 使い方
+description: CSS と React 部品の読み込み、テーマ切り替え、アクセシビリティの約束。
+---
+
+# 使い方
+
+## CSS を読み込む
+
+配布用パッケージではなくモノレポのサンプルなので、`packages/styles` をそのまま参照します。
+
+```css
+@import "@ui/styles/index.css";
+```
+
+HTML から直接使う場合は、ビルド済みの CSS を 1 枚読み込みます。
+
+```html
+<link rel="stylesheet" href="/assets/ui.css" />
+```
+
+## React で使う
+
+```tsx
+import { Badge, Button, Card, CardBody } from "@ui/react";
+
+export function SaveButton() {
+  return (
+    <Card>
+      <CardBody>
+        <div className="uc-row">
+          <Badge tone="accent">新規</Badge>
+          <Button>保存</Button>
+        </div>
+      </CardBody>
+    </Card>
+  );
+}
+```
+
+## HTML で使う
+
+JavaScript を使わず、`uc-` クラスだけで同じ見た目になります。
+
+```html
+<button class="uc-btn">保存</button>
+<button class="uc-btn uc-btn--secondary">下書き</button>
+
+<div class="uc-card">
+  <div class="uc-card__body">本文</div>
+</div>
+```
+
+## テーマ
+
+OS の設定に追従します。手動で固定するときは `data-theme` を指定します。
+
+```html
+<html data-theme="dark">
+```
+
+```ts
+document.documentElement.dataset.theme = "light";
+localStorage.setItem("uc-theme", "light");
+```
+
+## アクセシビリティ
+
+- 見た目だけのアイコンボタンには `aria-label` を付ける。
+- 選択状態は `aria-selected`、`aria-pressed`、`aria-current` で示す。
+- モーダルは `dialog` 要素を使い、`showModal()` で開く。
+- アコーディオンは `details` / `summary` を使い、JavaScript なしでも開閉できる。
+- アニメーションは `prefers-reduced-motion` で止まる。
+
+<div class="doc-example">
+  <p class="doc-example__label">アイコンだけのボタンにも名前を付ける</p>
+
+```tsx
+import { Icon, IconButton } from "@ui/react";
+
+<IconButton label="通知を開く" icon={<Icon name="bell" size={18} />} />
+```
+
+</div>

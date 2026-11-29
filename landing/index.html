@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — 4 つの作り方で試す部品カタログ</title>
+    <meta
+      name="description"
+      content="React・Astro・MkDocs・Svelte で同じデザイントークンと CSS を使う UI 部品カタログ。"
+    />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./assets/styles/index.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="uc-skip-link" href="#main">本文へ</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="./">
+          <span class="brand__mark" aria-hidden="true">uc</span>
+          <span>
+            ui-components
+            <span class="brand__sub">design components, four ways</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="パターン">
+          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./vite/">React</a>
+          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./astro/">Astro</a>
+          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./mkdocs/">MkDocs</a>
+          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./svelte/">Svelte</a>
+        </nav>
+        <button id="theme-toggle" class="uc-icon-btn uc-icon-btn--ghost" type="button" aria-label="テーマを切り替える">
+          <svg class="when-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+          <svg class="when-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <div class="page">
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="uc-eyebrow">UI Components</p>
+          <h1 id="hero-title">同じ部品を、4 つの作り方で。</h1>
+          <p class="hero__lead">
+            デザイントークンと CSS は 1 つ。React・Astro・MkDocs・Svelte
+            それぞれの流儀で同じ部品を組み、静的ページでもアプリでも使える形にしています。
+          </p>
+          <div class="uc-row">
+            <a class="uc-btn" href="./vite/">React カタログを開く</a>
+            <a class="uc-btn uc-btn--secondary" href="./astro/docs/">ドキュメントを読む</a>
+          </div>
+          <ul class="hero__facts">
+            <li>26 部品</li>
+            <li>CSS 変数</li>
+            <li>ライト / ダーク</li>
+            <li>キーボード操作</li>
+            <li>依存は最小限</li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="patterns-title">
+          <div class="section__head">
+            <h2 id="patterns-title">パターンを選ぶ</h2>
+            <p>どれか 1 つに決める必要はありません。書く場所と動かす場所で使い分けます。</p>
+          </div>
+
+          <div class="pattern-rows">
+            <article class="pattern-row">
+              <h3>Vite + React</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  状態を持つ部品カタログ。すべての例に React と HTML のコードを併記しているので、コピーしてそのまま使えます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: プロダクト内の部品一覧、動作確認</p>
+              </div>
+              <a class="pattern-row__link" href="./vite/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Astro + React + MDX</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  ほぼすべてを静的 HTML として出力し、タブ・入力・モーダルだけを React の島として読み込みます。MDX
+                  で説明と実物を同じファイルに置けます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: ドキュメントサイト、コーポレートサイト</p>
+              </div>
+              <a class="pattern-row__link" href="./astro/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>MkDocs Material</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Markdown だけで運用するドキュメント。共通 CSS を読み込み、操作が必要な例だけ Vite
+                  カタログを iframe で埋め込みます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 社内 Wiki、手順書、仕様メモ</p>
+              </div>
+              <a class="pattern-row__link" href="./mkdocs/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Svelte 5</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Runes（$state / $derived / $props / $effect）で組み直したカタログ。同じ CSS
+                  を使って、状態の持ち方だけを Svelte に置き換えています。
+                </p>
+                <p class="pattern-row__meta">向いている用途: Svelte プロダクトへの移植、比較検討</p>
+              </div>
+              <a class="pattern-row__link" href="./svelte/">開く</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="inventory-title">
+          <div class="section__head">
+            <h2 id="inventory-title">部品</h2>
+            <p>分類をクリックすると React カタログの該当箇所へ移動します。</p>
+          </div>
+
+          <div class="inventory">
+            <div>
+              <h3><a href="./vite/#actions">アクション</a></h3>
+              <ul>
+                <li>Button</li>
+                <li>IconButton</li>
+              </ul>
+            </div>
+            <div>
+              <h3><a href="./vite/#forms">フォーム</a></h3>
+              <ul>
+                <li>Field / Input / Textarea</li>
+                <li>Select / Checkbox / Radio</li>
+                <li>Switch / Slider</li>
+              </ul>
+            </div>
+            <div>
+              <h3><a href="./vite/#display">表示</a></h3>
+              <ul>
+                <li>Badge / Chip / Kbd</li>
+                <li>Avatar / Card</li>
+                <li>Stat / Sparkline</li>
+                <li>Table / Timeline</li>
+              </ul>
+            </div>
+            <div>
+              <h3><a href="./vite/#feedback">フィードバック</a></h3>
+              <ul>
+                <li>Alert / Toast</li>
+                <li>Progress / Spinner / Skeleton</li>
+                <li>Modal / Empty state</li>
+              </ul>
+            </div>
+            <div>
+              <h3><a href="./vite/#navigation">ナビゲーション</a></h3>
+              <ul>
+                <li>Tabs / Accordion</li>
+                <li>Breadcrumb / Pagination</li>
+                <li>Navbar / Stepper / Segmented</li>
+                <li>Rating / Dropdown / Tooltip</li>
+              </ul>
+            </div>
+            <div>
+              <h3><a href="./vite/#layout">レイアウト</a></h3>
+              <ul>
+                <li>Container / PageHeader</li>
+                <li>Section / Card grid</li>
+                <li>Footer</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="rules-title">
+          <div class="section__head">
+            <h2 id="rules-title">共通のルール</h2>
+            <p>どのパターンでも、読みやすさと操作しやすさの基準は同じです。</p>
+          </div>
+
+          <dl class="rules">
+            <div class="rule">
+              <dt>文字</dt>
+              <dd>大見出し 1.75rem、節見出し 1.25rem、本文 1rem、補足 0.875rem の 4 段だけ。本文の行高は 1.6。</dd>
+            </div>
+            <div class="rule">
+              <dt>色</dt>
+              <dd>強調色は主操作と選択状態にだけ使う。通常の文字は 4.5:1 以上のコントラストを確保する。</dd>
+            </div>
+            <div class="rule">
+              <dt>操作</dt>
+              <dd>ネイティブ要素を土台にし、状態は色だけでなく文字・形・アイコンでも示す。</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="uc-footer">
+      <div class="site-footer">
+        <p>© 2026 ui-components ・ MIT License</p>
+        <nav aria-label="リンク">
+          <a href="https://github.com/hjosugi/ui-components">GitHub</a>
+          <a href="./astro/docs/usage/">使い方</a>
+          <a href="./astro/docs/tokens/">デザイントークン</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const button = document.getElementById("theme-toggle");
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function currentTheme() {
+          return root.dataset.theme || (media.matches ? "dark" : "light");
+        }
+
+        function sync() {
+          button?.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+        }
+
+        button?.addEventListener("click", () => {
+          const next = currentTheme() === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("uc-theme", next);
+          } catch (error) {}
+          sync();
+        });
+
+        sync();
+      })();
+    </script>
+  </body>
+</html>

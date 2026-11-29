@@ -1,0 +1,10 @@
+{
+  "name": "@ui/mkdocs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/copy-assets.mjs",
+    "dev": "node scripts/copy-assets.mjs && node scripts/run-mkdocs.mjs serve",
+    "build": "node scripts/copy-assets.mjs && node scripts/run-mkdocs.mjs build --strict"
+  }
+}
