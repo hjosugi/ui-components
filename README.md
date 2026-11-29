@@ -7,6 +7,8 @@
 - Astro + MDX: <https://hjosugi.github.io/ui-components/astro/>
 - MkDocs: <https://hjosugi.github.io/ui-components/mkdocs/>
 - Svelte 5: <https://hjosugi.github.io/ui-components/svelte/>
+- ドキュメント（Astro）: <https://hjosugi.github.io/ui-components/astro/docs/>
+- API リファレンス: <https://hjosugi.github.io/ui-components/astro/docs/api/>
 
 ## パターン
 

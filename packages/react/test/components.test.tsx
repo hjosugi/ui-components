@@ -15,10 +15,14 @@ import {
   FileDrop,
   Input,
   Modal,
+  Pagination,
   Progress,
+  Rating,
+  Segmented,
   Switch,
   Table,
   Tabs,
+  Toast,
 } from "../src";
 
 describe("Button", () => {
@@ -200,6 +204,102 @@ describe("CommandPalette", () => {
     await user.keyboard("{Enter}");
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "logs" }));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe("Pagination", () => {
+  it("moves between pages", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Pagination current={4} total={12} onChange={onChange} />);
+
+    expect(screen.getByRole("button", { name: "Page 4" })).toHaveAttribute("aria-current", "page");
+    await user.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onChange).toHaveBeenCalledWith(5);
+    await user.click(screen.getByRole("button", { name: "Page 12" }));
+    expect(onChange).toHaveBeenCalledWith(12);
+  });
+});
+
+describe("Rating", () => {
+  it("reports the clicked score", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Rating value={3} onChange={onChange} />);
+
+    expect(screen.getByRole("button", { name: "3 of 5" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "5 of 5" }));
+    expect(onChange).toHaveBeenCalledWith(5);
+  });
+});
+
+describe("Segmented", () => {
+  it("marks the active option", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <Segmented
+        label="表示密度"
+        value="compact"
+        onChange={onChange}
+        options={[
+          { value: "compact", label: "コンパクト" },
+          { value: "comfortable", label: "標準" },
+        ]}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "コンパクト" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByRole("button", { name: "標準" }));
+    expect(onChange).toHaveBeenCalledWith("comfortable");
+  });
+});
+
+describe("dismissible feedback", () => {
+  it("closes an alert", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <Alert tone="info" title="お知らせ" onClose={onClose}>
+        本文
+      </Alert>,
+    );
+    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("closes a toast", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <Toast tone="success" title="保存しました" onClose={onClose}>
+        本文
+      </Toast>,
+    );
+    await user.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("CommandPalette keyboard", () => {
+  it("moves with arrows and selects with Enter", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(
+      <CommandPalette
+        open
+        onClose={() => {}}
+        onSelect={onSelect}
+        items={[
+          { id: "deploy", label: "デプロイを開始" },
+          { id: "logs", label: "ログを開く" },
+        ]}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "logs" }));
   });
 });
 

@@ -106,6 +106,7 @@ function DemoCard({ demo }: { demo: Demo }) {
 export default function App() {
   const { theme, toggle } = useTheme();
   const [query, setQuery] = useState("");
+  const [navOpen, setNavOpen] = useState(false);
   const [activeGroup, setActiveGroup] = useState<string>(groupOrder[0] ?? "actions");
 
   useEffect(() => {
@@ -177,7 +178,19 @@ export default function App() {
             <span className="search__count uc-small uc-muted">{filtered.length}</span>
           </div>
 
-          <nav className="sidenav" aria-label="部品一覧">
+          <button
+            type="button"
+            className="sidebar__toggle"
+            aria-expanded={navOpen}
+            aria-controls="sidenav"
+            onClick={() => setNavOpen((value) => !value)}
+          >
+            <Icon name="menu" size={16} />
+            部品一覧
+            <span className="sidebar__toggle-count">{filtered.length}</span>
+          </button>
+
+          <nav id="sidenav" className={`sidenav ${navOpen ? "is-open" : ""}`} aria-label="部品一覧">
             {groupOrder.map((group) => {
               const items = filtered.filter((demo) => demo.group === group);
               if (items.length === 0) return null;
@@ -187,7 +200,12 @@ export default function App() {
                   <ul>
                     {items.map((demo) => (
                       <li key={demo.id}>
-                        <a className="sidenav__link" href={`#${demo.id}`} data-active={activeGroup === group || undefined}>
+                        <a
+                          className="sidenav__link"
+                          href={`#${demo.id}`}
+                          data-active={activeGroup === group || undefined}
+                          onClick={() => setNavOpen(false)}
+                        >
                           {demo.title}
                         </a>
                       </li>

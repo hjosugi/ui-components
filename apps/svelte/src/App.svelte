@@ -27,6 +27,7 @@
   ];
 
   let query = $state("");
+  let navOpen = $state(false);
   let name = $state("");
   let notify = $state(true);
   let volume = $state(60);
@@ -157,13 +158,25 @@
         <span class="search__count uc-small uc-muted">{total}</span>
       </div>
 
-      <nav class="sidenav" aria-label="部品一覧">
+      <button
+        class="sidebar__toggle"
+        type="button"
+        aria-expanded={navOpen}
+        aria-controls="sidenav"
+        onclick={() => (navOpen = !navOpen)}
+      >
+        <span aria-hidden="true">☰</span>
+        部品一覧
+        <span class="sidebar__toggle-count">{total}</span>
+      </button>
+
+      <nav id="sidenav" class="sidenav" class:is-open={navOpen} aria-label="部品一覧">
         {#each filtered as group (group.id)}
           <div class="sidenav__group">
             <p class="sidenav__title">{group.label}</p>
             <ul>
               {#each group.items as item (item)}
-                <li><a class="sidenav__link" href={`#${group.id}`}>{item}</a></li>
+                <li><a class="sidenav__link" href={`#${group.id}`} onclick={() => (navOpen = false)}>{item}</a></li>
               {/each}
             </ul>
           </div>

@@ -45,6 +45,9 @@ nav:
       - ナビゲーション: navigation.md
       - レイアウト: layout.md
       - 応用パターン: advanced.md
+  - リファレンス:
+      - API: api.md
+      - レシピ: recipes.md
 
 markdown_extensions:
   - attr_list

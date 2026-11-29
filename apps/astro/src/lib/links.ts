@@ -35,4 +35,11 @@ export const docsGroups = [
       { label: "応用パターン", href: `${docsBase}advanced/` },
     ],
   },
+  {
+    title: "リファレンス",
+    items: [
+      { label: "API", href: `${docsBase}api/` },
+      { label: "レシピ", href: `${docsBase}recipes/` },
+    ],
+  },
 ];
