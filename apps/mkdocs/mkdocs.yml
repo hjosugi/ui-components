@@ -1,9 +1,15 @@
 site_name: UI Components
-site_description: React・Astro・MkDocs・Svelte で使える UI 部品カタログ。
+site_description: 22 のパターンと 23 のデザインスタイルを横断して試せる UI 部品カタログ。
 site_url: https://hjosugi.github.io/ui-components/mkdocs/
 docs_dir: docs
 site_dir: site
 use_directory_urls: true
+
+# このサイトは兄弟アプリ（/vite/、/svelte/ など）へ意図的にリンクします。
+# MkDocs の docs_dir の外を指すため unrecognized 判定になりますが、公開後の
+# 相対パスは正しいので警告だけ抑止します。内部リンクの誤りは check-site.mjs が検査します。
+validation:
+  unrecognized_links: ignore
 
 theme:
   name: material

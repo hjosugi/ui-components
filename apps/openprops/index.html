@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Open Props</title>
+    <meta name="description" content="Open Props のデザイントークンで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Open Props" />
+    <meta property="og:description" content="Open Props のデザイントークンで組んだ UI 部品カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/openprops/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <header class="op-header">
+      <div class="op-container op-header__inner">
+        <a class="op-brand" href="../">
+          <span class="op-brand__mark" aria-hidden="true">uc</span>
+          <span>
+            ui-components
+            <span class="op-brand__sub">Open Props</span>
+          </span>
+        </a>
+        <label class="op-visually-hidden" for="pattern-select">パターンを切り替える</label>
+        <select id="pattern-select" class="op-select">
+          <option value="">パターンを選ぶ</option>
+          <option value="../vite/">Vite + React</option>
+          <option value="../astro/">Astro + MDX</option>
+          <option value="../mkdocs/">MkDocs</option>
+          <option value="../svelte/">Svelte 5</option>
+          <option value="../vue/">Vue 3</option>
+          <option value="../solid/">SolidJS</option>
+          <option value="../lit/">Lit</option>
+          <option value="../preact/">Preact</option>
+          <option value="../alpine/">Alpine.js</option>
+          <option value="../vanilla/">Vanilla</option>
+          <option value="../designs/">Design Styles</option>
+          <option value="../bootstrap/">Bootstrap</option>
+          <option value="../tailwind/">Tailwind CSS</option>
+          <option value="../bulma/">Bulma</option>
+          <option value="../pico/">Pico.css</option>
+          <option value="../daisyui/">DaisyUI</option>
+          <option value="./" selected>Open Props</option>
+          <option value="../water/">Water.css</option>
+          <option value="../shoelace/">Shoelace</option>
+          <option value="../unocss/">UnoCSS</option>
+          <option value="../mvp/">MVP.css</option>
+          <option value="../tufte/">Tufte CSS</option>
+        </select>
+        <button id="theme-toggle" class="op-btn op-btn--secondary op-btn--sm" type="button">ダーク</button>
+      </div>
+    </header>
+
+    <main id="main" class="op-container op-main">
+      <header style="max-width: 48rem">
+        <p class="op-eyebrow op-muted" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600">Open Props</p>
+        <h1>UI Components</h1>
+        <p class="op-muted">
+          Open Props の CSS 変数（色・余白・角丸・影・書体）だけで組んだ見本です。コンポーネントのクラスは最小限にし、
+          トークンを差し替えるだけで見た目を変えられる形にしています。
+        </p>
+        <p class="op-row">
+          <span class="op-badge">Open Props</span>
+          <span class="op-badge">CSS variables</span>
+          <span class="op-badge">サンプル</span>
+        </p>
+      </header>
+
+      <section class="op-section" aria-labelledby="buttons-title">
+        <h2 id="buttons-title">ボタン</h2>
+        <div class="op-row">
+          <button class="op-btn" type="button">保存する</button>
+          <button class="op-btn op-btn--secondary" type="button">下書き</button>
+          <button class="op-btn op-btn--ghost" type="button">キャンセル</button>
+          <button class="op-btn op-btn--danger" type="button">削除</button>
+        </div>
+        <div class="op-row" style="margin-top: var(--size-3)">
+          <button class="op-btn op-btn--sm" type="button">Small</button>
+          <button class="op-btn op-btn--lg" type="button">Large</button>
+          <button class="op-btn" type="button" disabled>無効</button>
+        </div>
+      </section>
+
+      <section class="op-section" aria-labelledby="forms-title">
+        <h2 id="forms-title">フォーム</h2>
+        <div class="op-grid">
+          <label>
+            <span class="op-muted">表示名</span>
+            <input class="op-input" style="width: 100%; margin-top: var(--size-1)" placeholder="例: hiro" />
+          </label>
+          <label>
+            <span class="op-muted">プラン</span>
+            <select class="op-input" style="width: 100%; margin-top: var(--size-1)">
+              <option>Free</option>
+              <option selected>Team</option>
+              <option>Enterprise</option>
+            </select>
+          </label>
+          <label>
+            <span class="op-muted">メモ</span>
+            <textarea class="op-input" style="width: 100%; margin-top: var(--size-1)" rows="2">レビューは金曜までにお願いします。</textarea>
+          </label>
+          <div>
+            <span class="op-muted">通知</span>
+            <label class="op-row" style="margin-top: var(--size-2)">
+              <input type="checkbox" checked />
+              メール通知
+            </label>
+            <label class="op-row" style="margin-top: var(--size-2)">
+              <input type="checkbox" />
+              週次レポート
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="op-section" aria-labelledby="display-title">
+        <h2 id="display-title">表示</h2>
+        <div class="op-row">
+          <span class="op-badge">新着</span>
+          <span class="op-badge op-badge--success">稼働中</span>
+          <span class="op-badge op-badge--warning">保留</span>
+          <span class="op-badge op-badge--danger">失敗</span>
+        </div>
+
+        <div class="op-grid" style="margin-top: var(--size-4)">
+          <article class="op-card">
+            <h3>カードの見出し</h3>
+            <p class="op-muted">Open Props の変数で、面・影・角丸をまとめています。</p>
+            <button class="op-btn op-btn--sm" type="button">開く</button>
+          </article>
+          <article class="op-card">
+            <p class="op-muted">月間利用者</p>
+            <p style="font-size: var(--font-size-4); font-weight: 700; margin: var(--size-1) 0">12,480</p>
+            <p style="color: var(--op-success); font-size: var(--font-size-0)">↑ 8.2% 前月比</p>
+          </article>
+        </div>
+
+        <div class="op-table-wrap" style="margin-top: var(--size-4)">
+          <table class="op-table">
+            <caption class="op-visually-hidden">直近のデプロイ（サンプル）</caption>
+            <thead>
+              <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="op-num">所要時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>production</td><td><span class="op-badge op-badge--success">成功</span></td><td class="op-num">2m 14s</td></tr>
+              <tr><td>preview</td><td><span class="op-badge op-badge--warning">実行中</span></td><td class="op-num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="op-alert" role="status" style="margin-top: var(--size-4)">
+          <strong>お知らせ。</strong> 12月1日 02:00 からメンテナンスを行います。
+        </div>
+        <div class="op-progress" style="margin-top: var(--size-3)" role="progressbar" aria-label="アップロード" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+          <span style="width: 64%"></span>
+        </div>
+      </section>
+
+      <section class="op-section" aria-labelledby="navigation-title">
+        <h2 id="navigation-title">ナビゲーション</h2>
+        <div class="op-tabs" role="tablist" aria-label="Open Props の例">
+          <button class="op-tab" data-tab="preview" type="button" role="tab" aria-selected="true">プレビュー</button>
+          <button class="op-tab" data-tab="code" type="button" role="tab" aria-selected="false">コード</button>
+          <button class="op-tab" data-tab="notes" type="button" role="tab" aria-selected="false">補足</button>
+        </div>
+        <div>
+          <div class="op-tabpanel" data-panel="preview" role="tabpanel">Open Props のトークンで切り替えます。</div>
+          <div class="op-tabpanel" data-panel="code" role="tabpanel" hidden>変数を差し替えるだけで見た目を変えられます。</div>
+          <div class="op-tabpanel" data-panel="notes" role="tabpanel" hidden>ダークは data-theme で切り替えます。</div>
+        </div>
+
+        <div class="op-row" style="margin-top: var(--size-5)">
+          <nav class="op-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#main">ホーム</a></li>
+              <li><a href="#navigation-title">ナビゲーション</a></li>
+              <li><span aria-current="page">Open Props</span></li>
+            </ol>
+          </nav>
+          <nav class="op-pagination" aria-label="ページ送り">
+            <ul>
+              <li><button type="button" aria-label="前のページ">‹</button></li>
+              <li><button type="button">3</button></li>
+              <li><button type="button" aria-current="page">4</button></li>
+              <li><button type="button">5</button></li>
+              <li><button type="button" aria-label="次のページ">›</button></li>
+            </ul>
+          </nav>
+        </div>
+
+        <details style="margin-top: var(--size-4)">
+          <summary>このカタログは何ですか？</summary>
+          <p class="op-muted">Open Props の変数で同じ部品を組んだサンプルです。</p>
+        </details>
+      </section>
+
+      <section class="op-section" aria-labelledby="overlays-title">
+        <h2 id="overlays-title">オーバーレイ</h2>
+        <button id="dialog-open" class="op-btn op-btn--danger" type="button">ダイアログを開く</button>
+      </section>
+
+      <footer class="op-footer">
+        <div class="op-footer__inner">
+          <span>© 2026 ui-components ・ サンプル</span>
+          <span class="op-row">
+            <a href="../">トップ</a>
+            <a href="../vite/">React カタログ</a>
+            <a href="../designs/">Design Styles</a>
+          </span>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="demo-dialog" class="op-dialog" aria-labelledby="demo-dialog-title">
+      <div class="op-dialog__head">
+        <h2 id="demo-dialog-title" style="margin: 0; font-size: var(--font-size-2)">変更を破棄しますか？</h2>
+        <button class="op-btn op-btn--ghost op-btn--sm" type="button" aria-label="閉じる" data-close-dialog>×</button>
+      </div>
+      <div class="op-dialog__body">
+        <p>保存していない変更は失われます。</p>
+      </div>
+      <div class="op-dialog__foot">
+        <button class="op-btn op-btn--secondary" type="button" data-close-dialog>編集に戻る</button>
+        <button class="op-btn op-btn--danger" type="button" data-close-dialog>破棄する</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

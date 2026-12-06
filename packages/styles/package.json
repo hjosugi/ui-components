@@ -8,6 +8,7 @@
     "./tokens.css": "./src/tokens.css",
     "./base.css": "./src/base.css",
     "./components.css": "./src/components.css",
+    "./catalog.css": "./src/catalog.css",
     "./src/*": "./src/*",
     "./index.css": "./src/index.css"
   },

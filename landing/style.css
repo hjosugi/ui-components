@@ -61,6 +61,10 @@ body {
   gap: var(--uc-space-1);
 }
 
+.site-nav__select {
+  max-width: 13rem;
+}
+
 .when-dark {
   display: none;
 }

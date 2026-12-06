@@ -1,0 +1,5 @@
+@import "@ui/styles/catalog.css";
+
+[x-cloak] {
+  display: none !important;
+}

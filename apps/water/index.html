@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Water.css</title>
+    <meta name="description" content="Water.css のクラスレスなスタイルで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Water.css" />
+    <meta property="og:description" content="Water.css のクラスレスなスタイルで組んだ UI 部品カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/water/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <header class="water-header">
+      <div class="water-header__inner">
+        <a class="water-brand" href="../">
+          <span class="water-brand__mark" aria-hidden="true">uc</span>
+          <span>
+            ui-components
+            <span class="water-brand__sub">Water.css</span>
+          </span>
+        </a>
+        <label for="pattern-select" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">パターンを切り替える</label>
+        <select id="pattern-select">
+          <option value="">パターンを選ぶ</option>
+          <option value="../vite/">Vite + React</option>
+          <option value="../astro/">Astro + MDX</option>
+          <option value="../mkdocs/">MkDocs</option>
+          <option value="../svelte/">Svelte 5</option>
+          <option value="../vue/">Vue 3</option>
+          <option value="../solid/">SolidJS</option>
+          <option value="../lit/">Lit</option>
+          <option value="../preact/">Preact</option>
+          <option value="../alpine/">Alpine.js</option>
+          <option value="../vanilla/">Vanilla</option>
+          <option value="../designs/">Design Styles</option>
+          <option value="../bootstrap/">Bootstrap</option>
+          <option value="../tailwind/">Tailwind CSS</option>
+          <option value="../bulma/">Bulma</option>
+          <option value="../pico/">Pico.css</option>
+          <option value="../daisyui/">DaisyUI</option>
+          <option value="../openprops/">Open Props</option>
+          <option value="./" selected>Water.css</option>
+          <option value="../shoelace/">Shoelace</option>
+          <option value="../unocss/">UnoCSS</option>
+          <option value="../mvp/">MVP.css</option>
+          <option value="../tufte/">Tufte CSS</option>
+        </select>
+        <button id="theme-toggle" type="button">ダーク</button>
+      </div>
+    </header>
+
+    <main id="main" style="width: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: 2rem 3rem">
+      <header style="max-width: 48rem">
+        <p style="text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.8rem; font-weight: 600; color: var(--text-muted)">Water.css</p>
+        <h1>UI Components</h1>
+        <p class="water-lead">
+          Water.css はクラスを書かず、セマンティックな HTML に自動でスタイルを当てる CSS ライブラリです。
+          見出し・フォーム・表・ダイアログが、そのまま読みやすく整います。
+        </p>
+        <p class="water-row">
+          <mark>Water.css</mark>
+          <mark>クラスレス</mark>
+          <mark>サンプル</mark>
+        </p>
+      </header>
+
+      <section class="water-section" aria-labelledby="buttons-title">
+        <h2 id="buttons-title">ボタン</h2>
+        <p class="water-row">
+          <button type="button">保存する</button>
+          <button type="button" disabled>無効</button>
+          <a href="#main" role="button">リンクのボタン</a>
+        </p>
+      </section>
+
+      <section class="water-section" aria-labelledby="forms-title">
+        <h2 id="forms-title">フォーム</h2>
+        <form onsubmit="return false">
+          <div class="water-grid">
+            <label>
+              表示名
+              <input placeholder="例: hiro" />
+            </label>
+            <label>
+              プラン
+              <select>
+                <option>Free</option>
+                <option selected>Team</option>
+                <option>Enterprise</option>
+              </select>
+            </label>
+            <label>
+              メモ
+              <textarea rows="2">レビューは金曜までにお願いします。</textarea>
+            </label>
+            <label>
+              パスワード
+              <input type="password" value="abc" aria-invalid="true" aria-describedby="water-invalid-help" />
+              <small id="water-invalid-help">8 文字以上で入力してください。</small>
+            </label>
+          </div>
+          <label>
+            <input type="checkbox" checked />
+            メール通知
+          </label>
+          <label>
+            <input type="checkbox" />
+            週次レポート
+          </label>
+        </form>
+      </section>
+
+      <section class="water-section" aria-labelledby="display-title">
+        <h2 id="display-title">表示</h2>
+        <p>
+          <kbd>Ctrl</kbd> + <kbd>K</kbd> でコマンドパレットを開きます。 <mark>新着</mark> <ins>更新</ins>
+        </p>
+
+        <div class="water-grid">
+          <article>
+            <header><strong>カードの見出し</strong></header>
+            <p>Water.css では <code>article</code> がそのままカードになります。</p>
+            <footer><a href="#main" role="button">開く</a></footer>
+          </article>
+          <article>
+            <p><small>月間利用者</small></p>
+            <h3>12,480</h3>
+            <p><ins>↑ 8.2% 前月比</ins></p>
+          </article>
+        </div>
+
+        <figure>
+          <table>
+            <caption>直近のデプロイ（サンプル）</caption>
+            <thead>
+              <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="water-table-num">所要時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>production</td><td><ins>成功</ins></td><td class="water-table-num">2m 14s</td></tr>
+              <tr><td>preview</td><td><mark>実行中</mark></td><td class="water-table-num">—</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <progress value="64" max="100">64%</progress>
+        <article>
+          <header><strong>お知らせ</strong></header>
+          <p>12月1日 02:00 からメンテナンスを行います。</p>
+        </article>
+      </section>
+
+      <section class="water-section" aria-labelledby="navigation-title">
+        <h2 id="navigation-title">ナビゲーション</h2>
+        <nav aria-label="Breadcrumb">
+          <ul>
+            <li><a href="#main">ホーム</a></li>
+            <li><a href="#navigation-title">ナビゲーション</a></li>
+            <li><strong aria-current="page">Water.css</strong></li>
+          </ul>
+        </nav>
+        <nav aria-label="ページ送り">
+          <ul>
+            <li><a href="#navigation-title" aria-label="前のページ">‹</a></li>
+            <li><a href="#navigation-title">3</a></li>
+            <li><strong aria-current="page">4</strong></li>
+            <li><a href="#navigation-title">5</a></li>
+            <li><a href="#navigation-title" aria-label="次のページ">›</a></li>
+          </ul>
+        </nav>
+        <details open>
+          <summary>このカタログは何ですか？</summary>
+          <p>Water.css で同じ部品を組んだサンプルです。</p>
+        </details>
+      </section>
+
+      <section class="water-section" aria-labelledby="overlays-title">
+        <h2 id="overlays-title">オーバーレイ</h2>
+        <button id="dialog-open" type="button">ダイアログを開く</button>
+      </section>
+
+      <footer class="water-footer">
+        <div class="water-footer__inner">
+          <span>© 2026 ui-components ・ サンプル</span>
+          <span class="water-row">
+            <a href="../">トップ</a>
+            <a href="../vite/">React カタログ</a>
+            <a href="../designs/">Design Styles</a>
+          </span>
+        </div>
+      </footer>
+    </main>
+
+    <dialog id="demo-dialog" class="water-dialog" aria-labelledby="demo-dialog-title">
+      <header>
+        <h2 id="demo-dialog-title" style="margin: 0">変更を破棄しますか？</h2>
+      </header>
+      <p>保存していない変更は失われます。</p>
+      <footer class="water-row" style="justify-content: flex-end">
+        <button type="button" data-close-dialog>編集に戻る</button>
+        <button type="button" data-close-dialog>破棄する</button>
+      </footer>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

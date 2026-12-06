@@ -14,11 +14,13 @@ description: CSS と React 部品の読み込み、テーマ切り替え、ア�
 @import "@ui/styles/index.css";
 ```
 
-HTML から直接使う場合は、ビルド済みの CSS を 1 枚読み込みます。
+HTML から直接使う場合は、`pnpm build` が `public/assets/styles/index.css` に出力する CSS を 1 枚読み込みます。公開サイトでは次のパスになります。
 
 ```html
-<link rel="stylesheet" href="/assets/ui.css" />
+<link rel="stylesheet" href="/ui-components/assets/styles/index.css" />
 ```
+
+CSS は `tokens.css` → `base.css` → `components.css` の順に読み込まれます。`uc-` クラスだけを使う場合は、この 1 枚で完結します。
 
 ## React で使う
 

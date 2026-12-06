@@ -1,0 +1,143 @@
+@import "mvp.css";
+
+:root {
+  --page-max: 68rem;
+}
+
+.mvp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] {
+  --color-accent: #0097fc4f;
+  --color-bg: #333;
+  --color-bg-secondary: #555;
+  --color-link: #0097fc;
+  --color-secondary: #e20de9;
+  --color-secondary-accent: #e20de94f;
+  --color-shadow: #bbbbbb20;
+  --color-table: #0097fc;
+  --color-text: #f7f7f7;
+  --color-text-secondary: #aaa;
+}
+
+.mvp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--color-bg-secondary);
+  background: var(--color-bg);
+}
+
+.mvp-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 2rem, var(--page-max));
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.mvp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mvp-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--border-radius);
+  background: var(--color-link);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.mvp-brand__sub {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.mvp-main {
+  width: min(100% - 2rem, var(--page-max));
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+.mvp-section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-bg-secondary);
+}
+
+.mvp-lead {
+  max-width: 48rem;
+  color: var(--color-text-secondary);
+}
+
+.mvp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mvp-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.mvp-table-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mvp-dialog {
+  max-width: 34rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--border-radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.mvp-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.mvp-footer {
+  margin-top: 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.mvp-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+  .mvp-header__inner {
+    align-items: flex-start;
+  }
+}

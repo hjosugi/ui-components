@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Bulma</title>
+    <meta name="description" content="Bulma の CSS クラスで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Bulma" />
+    <meta property="og:description" content="Bulma の CSS クラスで組んだ UI 部品カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/bulma/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <nav class="navbar is-light" role="navigation" aria-label="メイン">
+      <div class="navbar-brand">
+        <a class="navbar-item has-text-weight-bold" href="../">
+          ui-components
+          <span class="tag is-primary ml-2">Bulma</span>
+        </a>
+      </div>
+      <div class="navbar-menu is-active">
+        <div class="navbar-end">
+          <div class="navbar-item">
+            <div class="select is-small">
+              <label class="is-sr-only" for="pattern-select">パターンを切り替える</label>
+              <select id="pattern-select">
+                <option value="">パターンを選ぶ</option>
+                <option value="../vite/">Vite + React</option>
+                <option value="../astro/">Astro + MDX</option>
+                <option value="../mkdocs/">MkDocs</option>
+                <option value="../svelte/">Svelte 5</option>
+                <option value="../vue/">Vue 3</option>
+                <option value="../solid/">SolidJS</option>
+                <option value="../lit/">Lit</option>
+                <option value="../preact/">Preact</option>
+                <option value="../alpine/">Alpine.js</option>
+                <option value="../vanilla/">Vanilla</option>
+                <option value="../designs/">Design Styles</option>
+                <option value="../bootstrap/">Bootstrap</option>
+                <option value="../tailwind/">Tailwind CSS</option>
+                <option value="./" selected>Bulma</option>
+                <option value="../pico/">Pico.css</option>
+                <option value="../daisyui/">DaisyUI</option>
+                <option value="../openprops/">Open Props</option>
+                <option value="../water/">Water.css</option>
+                <option value="../shoelace/">Shoelace</option>
+                <option value="../unocss/">UnoCSS</option>
+                <option value="../mvp/">MVP.css</option>
+                <option value="../tufte/">Tufte CSS</option>
+              </select>
+            </div>
+          </div>
+          <div class="navbar-item">
+            <button id="theme-toggle" class="button is-small is-light" type="button">ダーク</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" class="section">
+      <div class="container">
+        <header class="pb-4">
+          <p class="is-size-7 has-text-weight-semibold is-uppercase has-text-grey">Bulma</p>
+          <h1 class="title is-2">UI Components</h1>
+          <p class="subtitle is-6 showcase-lead">
+            Bulma のクラスだけで、ボタン・フォーム・カード・表・ナビゲーションを組み立てた見本です。
+            ダークモードは <code>data-theme</code> と CSS 変数で切り替えます。
+          </p>
+          <div class="tags">
+            <span class="tag is-success">Bulma 1</span>
+            <span class="tag is-primary">CSS のみ</span>
+            <span class="tag">サンプル</span>
+          </div>
+        </header>
+
+        <section class="showcase-section" aria-labelledby="buttons-title">
+          <h2 id="buttons-title" class="title is-4">ボタン</h2>
+          <div class="buttons">
+            <button class="button is-primary" type="button">保存する</button>
+            <button class="button is-light" type="button">下書き</button>
+            <button class="button is-text" type="button">キャンセル</button>
+            <button class="button is-danger" type="button">削除</button>
+          </div>
+          <div class="buttons">
+            <button class="button is-small is-primary" type="button">Small</button>
+            <button class="button is-large is-primary" type="button">Large</button>
+            <button class="button is-primary is-loading" type="button">送信中</button>
+            <button class="button is-primary" type="button" disabled>無効</button>
+          </div>
+        </section>
+
+        <section class="showcase-section" aria-labelledby="forms-title">
+          <h2 id="forms-title" class="title is-4">フォーム</h2>
+          <div class="columns is-multiline">
+            <div class="column is-6">
+              <div class="field">
+                <label class="label" for="demo-name">表示名</label>
+                <div class="control">
+                  <input id="demo-name" class="input" placeholder="例: hiro" />
+                </div>
+                <p class="help">プロフィールに表示されます。</p>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="field">
+                <label class="label" for="demo-plan">プラン</label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select id="demo-plan">
+                      <option>Free</option>
+                      <option selected>Team</option>
+                      <option>Enterprise</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="field">
+                <label class="label" for="demo-note">メモ</label>
+                <div class="control">
+                  <textarea id="demo-note" class="textarea" rows="2">レビューは金曜までにお願いします。</textarea>
+                </div>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="field">
+                <label class="label">通知</label>
+                <div class="control">
+                  <label class="checkbox">
+                    <input type="checkbox" checked />
+                    メール通知
+                  </label>
+                </div>
+                <div class="control">
+                  <label class="checkbox">
+                    <input type="checkbox" />
+                    週次レポート
+                  </label>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="demo-invalid">パスワード</label>
+                <div class="control">
+                  <input id="demo-invalid" class="input is-danger" value="abc" aria-invalid="true" aria-describedby="demo-invalid-help" />
+                </div>
+                <p class="help is-danger" id="demo-invalid-help">8 文字以上で入力してください。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="showcase-section" aria-labelledby="display-title">
+          <h2 id="display-title" class="title is-4">表示</h2>
+          <div class="tags mb-4">
+            <span class="tag is-primary">新着</span>
+            <span class="tag is-success">稼働中</span>
+            <span class="tag is-warning">保留</span>
+            <span class="tag is-danger">失敗</span>
+            <span class="tag is-rounded">pill</span>
+          </div>
+
+          <div class="columns is-multiline mb-4">
+            <div class="column is-6">
+              <div class="card">
+                <header class="card-header">
+                  <p class="card-header-title">カードの見出し</p>
+                  <span class="tag is-primary m-3">Sample</span>
+                </header>
+                <div class="card-content">
+                  <p class="content">Bulma のカードは header / content / footer を組み合わせます。</p>
+                </div>
+                <footer class="card-footer">
+                  <a class="card-footer-item" href="#main">開く</a>
+                </footer>
+              </div>
+            </div>
+            <div class="column is-6">
+              <div class="box">
+                <p class="is-size-7 has-text-grey">月間利用者</p>
+                <p class="title is-3 mb-1">12,480</p>
+                <p class="has-text-success is-size-7">↑ 8.2% 前月比</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-container mb-4">
+            <table class="table is-striped is-fullwidth">
+              <caption class="is-sr-only">直近のデプロイ（サンプル）</caption>
+              <thead>
+                <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="is-num">所要時間</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>production</td><td><span class="tag is-success">成功</span></td><td class="is-num">2m 14s</td></tr>
+                <tr><td>preview</td><td><span class="tag is-warning">実行中</span></td><td class="is-num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="notification is-info" role="status">
+            <strong>お知らせ。</strong> 12月1日 02:00 からメンテナンスを行います。
+          </div>
+          <progress class="progress is-primary" value="64" max="100">64%</progress>
+        </section>
+
+        <section class="showcase-section" aria-labelledby="navigation-title">
+          <h2 id="navigation-title" class="title is-4">ナビゲーション</h2>
+
+          <div class="tabs">
+            <ul>
+              <li class="is-active" data-tab="preview"><a href="#panel-preview">プレビュー</a></li>
+              <li data-tab="code"><a href="#panel-code">コード</a></li>
+              <li data-tab="notes"><a href="#panel-notes">補足</a></li>
+            </ul>
+          </div>
+          <div class="content mb-5">
+            <div id="panel-preview" data-panel="preview" role="tabpanel">Bulma のタブで切り替わります。</div>
+            <div id="panel-code" data-panel="code" role="tabpanel" hidden>クラスを付け替えるだけで状態を表現します。</div>
+            <div id="panel-notes" data-panel="notes" role="tabpanel" hidden>キーボード操作はリンク要素に任せます。</div>
+          </div>
+
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ul>
+              <li><a href="#main">ホーム</a></li>
+              <li><a href="#navigation-title">ナビゲーション</a></li>
+              <li class="is-active"><a aria-current="page">Bulma</a></li>
+            </ul>
+          </nav>
+
+          <nav class="pagination is-small" role="navigation" aria-label="ページ送り">
+            <a class="pagination-previous" href="#navigation-title">‹</a>
+            <a class="pagination-next" href="#navigation-title">›</a>
+            <ul class="pagination-list">
+              <li><a class="pagination-link" href="#navigation-title">3</a></li>
+              <li><a class="pagination-link is-current" aria-current="page">4</a></li>
+              <li><a class="pagination-link" href="#navigation-title">5</a></li>
+            </ul>
+          </nav>
+
+          <div class="box mt-5">
+            <details open>
+              <summary class="has-text-weight-semibold">このカタログは何ですか？</summary>
+              <p class="mt-2">Bulma で同じ部品を組んだサンプルです。</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="showcase-section" aria-labelledby="overlays-title">
+          <h2 id="overlays-title" class="title is-4">オーバーレイ</h2>
+          <button id="modal-open" class="button is-danger" type="button">モーダルを開く</button>
+        </section>
+
+        <footer class="mt-6 pt-4 is-flex is-flex-wrap-wrap is-justify-content-space-between" style="border-top: 1px solid var(--bulma-border-weak)">
+          <span class="is-size-7 has-text-grey">© 2026 ui-components ・ サンプル</span>
+          <span class="is-size-7 is-flex is-flex-wrap-wrap" style="gap: 1rem">
+            <a href="../">トップ</a>
+            <a href="../vite/">React カタログ</a>
+            <a href="../designs/">Design Styles</a>
+          </span>
+        </footer>
+      </div>
+    </main>
+
+    <div id="demo-modal" class="modal demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <div class="modal-background" data-close-modal></div>
+      <div class="modal-card">
+        <header class="modal-card-head">
+          <p class="modal-card-title" id="demo-modal-title">変更を破棄しますか？</p>
+          <button class="delete" type="button" aria-label="閉じる" data-close-modal></button>
+        </header>
+        <section class="modal-card-body">保存していない変更は失われます。</section>
+        <footer class="modal-card-foot">
+          <button class="button" type="button" data-close-modal>編集に戻る</button>
+          <button class="button is-danger" type="button" data-close-modal>破棄する</button>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

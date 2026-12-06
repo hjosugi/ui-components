@@ -1,3 +1,5 @@
 packages:
   - packages/*
   - apps/*
+minimumReleaseAgeExclude:
+  - preact@11.3.0

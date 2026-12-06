@@ -1,0 +1,132 @@
+@import "tufte-css/tufte.css";
+
+.tufte-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+  padding-block: 1rem;
+  border-bottom: 1px solid #d8d2c4;
+}
+
+.tufte-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  color: #111111;
+  font-family: "et-book", Georgia, serif;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tufte-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #111111;
+  border-radius: 50%;
+  font-family: "et-book", Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tufte-brand__sub {
+  display: block;
+  color: #6b6255;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.tufte-select,
+.tufte-btn,
+.tufte-input {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #b9b09f;
+  border-radius: 2px;
+  background: #fffff8;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.tufte-btn {
+  cursor: pointer;
+}
+
+.tufte-btn:hover {
+  background: #f0ece1;
+}
+
+.tufte-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tufte-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.tufte-section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d8d2c4;
+}
+
+.tufte-section > h2 {
+  font-style: normal;
+}
+
+.tufte-dialog {
+  max-width: 34rem;
+  padding: 1.5rem;
+  border: 1px solid #b9b09f;
+  border-radius: 2px;
+  background: #fffff8;
+  color: #111111;
+  font-family: "et-book", Georgia, serif;
+}
+
+.tufte-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.tufte-footer {
+  width: min(100% - 2rem, 60rem);
+  margin: 3rem auto 0;
+  padding-block: 1rem;
+  border-top: 1px solid #d8d2c4;
+  color: #6b6255;
+  font-family: "et-book", Georgia, serif;
+  font-size: 0.9rem;
+}
+
+.tufte-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tufte-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .tufte-header {
+    align-items: flex-start;
+  }
+}

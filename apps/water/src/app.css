@@ -1,0 +1,104 @@
+body {
+  scroll-behavior: smooth;
+}
+
+.water-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border);
+  background: var(--background-body);
+}
+
+.water-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.water-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+  color: var(--text-main);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.water-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--links);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.water-brand__sub {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.water-section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.water-lead {
+  max-width: 48rem;
+  color: var(--text-muted);
+}
+
+.water-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.water-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.water-table-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.water-dialog {
+  max-width: 34rem;
+}
+
+.water-footer {
+  margin-top: 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.water-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (max-width: 40rem) {
+  .water-header__inner {
+    align-items: flex-start;
+  }
+}

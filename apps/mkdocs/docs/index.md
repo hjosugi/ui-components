@@ -1,6 +1,6 @@
 # UI Components
 
-同じデザイントークンと CSS を使って、4 つの構成で同じ部品を表示するサンプル集です。このページは MkDocs Material パターンで、Markdown だけで運用ドキュメントを組み立てます。
+同じデザイントークンと CSS を使って、22 の構成と 23 のデザインスタイルで同じ部品を表示するサンプル集です。このページは MkDocs Material パターンで、Markdown だけで運用ドキュメントを組み立てます。
 
 | パターン | 得意なこと | 場所 |
 | --- | --- | --- |
@@ -8,6 +8,24 @@
 | Astro + React + MDX | 静的配信、文書と実物の同居 | [../astro/](../astro/) |
 | MkDocs Material | Markdown だけで書く運用ドキュメント | このページ |
 | Svelte 5 | コンパイラと Runes で書く同じ見た目 | [../svelte/](../svelte/) |
+| Vue 3 | Composition API の単一ファイルコンポーネント | [../vue/](../vue/) |
+| SolidJS | シグナルによる細かいリアクティビティ | [../solid/](../solid/) |
+| Lit | Web Components として使える部品 | [../lit/](../lit/) |
+| Preact | 小さなランタイムで動く React 互換の hooks | [../preact/](../preact/) |
+| Alpine.js | HTML 属性だけで書く小さな UI | [../alpine/](../alpine/) |
+| Vanilla | フレームワークなしの HTML / CSS / TS | [../vanilla/](../vanilla/) |
+| Design Styles | 23 のデザイン言語で同じ部品を見比べる | [../designs/](../designs/) |
+| Bootstrap 5 | 定番の CSS フレームワーク | [../bootstrap/](../bootstrap/) |
+| Tailwind CSS | ユーティリティファースト | [../tailwind/](../tailwind/) |
+| Bulma | Flexbox ベースの CSS フレームワーク | [../bulma/](../bulma/) |
+| Pico.css | クラスレスでセマンティック | [../pico/](../pico/) |
+| DaisyUI | Tailwind 上のコンポーネント集 | [../daisyui/](../daisyui/) |
+| Open Props | CSS 変数のデザイントークン | [../openprops/](../openprops/) |
+| Water.css | クラスレスな軽量 CSS | [../water/](../water/) |
+| Shoelace | Web Components のコンポーネント集 | [../shoelace/](../shoelace/) |
+| UnoCSS | オンデマンドのユーティリティ CSS | [../unocss/](../unocss/) |
+| MVP.css | ミニマルなクラスレス CSS | [../mvp/](../mvp/) |
+| Tufte CSS | 読み物向けのタイポグラフィ | [../tufte/](../tufte/) |
 
 ## 部品一覧
 
@@ -23,12 +41,30 @@
 ## 構成
 
 ```text
-packages/styles   CSS 変数と uc- クラス
+packages/styles   CSS 変数と uc- クラス、カタログの共通レイアウト
 packages/react    React 実装
 apps/vite         Vite + React カタログ
 apps/astro        Astro + MDX ドキュメント
 apps/mkdocs       MkDocs Material ドキュメント
 apps/svelte       Svelte 5 カタログ
+apps/vue          Vue 3 カタログ
+apps/solid        SolidJS カタログ
+apps/lit          Lit（Web Components）カタログ
+apps/preact       Preact カタログ
+apps/alpine       Alpine.js カタログ
+apps/vanilla      素の HTML / CSS / TS カタログ
+apps/designs      デザインスタイル見本
+apps/bootstrap    Bootstrap 5 カタログ
+apps/tailwind     Tailwind CSS カタログ
+apps/bulma        Bulma カタログ
+apps/pico         Pico.css カタログ
+apps/daisyui      DaisyUI カタログ
+apps/openprops    Open Props カタログ
+apps/water        Water.css カタログ
+apps/shoelace     Shoelace カタログ
+apps/unocss       UnoCSS カタログ
+apps/mvp          MVP.css カタログ
+apps/tufte        Tufte CSS カタログ
 ```
 
 ## 方針

@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UI Components — 4 つの作り方で試す部品カタログ</title>
+    <title>UI Components — 22 の作り方で試す部品カタログ</title>
     <meta
       name="description"
-      content="React・Astro・MkDocs・Svelte で同じデザイントークンと CSS を使う UI 部品カタログ。"
+      content="React・Vue・Svelte などのフレームワーク、Bootstrap・Tailwind・DaisyUI などの CSS フレームワーク、23 のデザインスタイルを試せる UI 部品カタログ。"
     />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ui-components" />
-    <meta property="og:title" content="UI Components — 4 つの作り方で試す部品カタログ" />
-    <meta property="og:description" content="React・Astro・MkDocs・Svelte で同じデザイントークンと CSS を使う UI 部品カタログ。" />
+    <meta property="og:title" content="UI Components — 22 の作り方で試す部品カタログ" />
+    <meta property="og:description" content="React・Vue・Svelte などのフレームワーク、Bootstrap・Tailwind・DaisyUI などの CSS フレームワーク、23 のデザインスタイルを試せる UI 部品カタログ。" />
     <meta property="og:url" content="https://hjosugi.github.io/ui-components/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="UI Components" />
-    <meta name="twitter:description" content="React・Astro・MkDocs・Svelte で同じ部品を 4 つの作り方で試すカタログ。" />
+    <meta name="twitter:description" content="22 の作り方と 23 のデザインスタイルで同じ部品を試すカタログ。" />
     <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
     <link rel="icon" href="./favicon.svg" />
     <link rel="stylesheet" href="./assets/styles/index.css" />
@@ -38,15 +38,35 @@
           <span class="brand__mark" aria-hidden="true">uc</span>
           <span>
             ui-components
-            <span class="brand__sub">design components, four ways</span>
+            <span class="brand__sub">design components, eighteen ways</span>
           </span>
         </a>
-        <nav class="site-nav" aria-label="パターン">
-          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./vite/">React</a>
-          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./astro/">Astro</a>
-          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./mkdocs/">MkDocs</a>
-          <a class="uc-btn uc-btn--secondary uc-btn--sm" href="./svelte/">Svelte</a>
-        </nav>
+        <label class="uc-visually-hidden" for="pattern-select">パターンを切り替える</label>
+        <select id="pattern-select" class="uc-select site-nav__select" onchange="if (this.value) location.href = this.value">
+          <option value="">パターンを選ぶ</option>
+          <option value="./vite/">Vite + React</option>
+          <option value="./astro/">Astro + MDX</option>
+          <option value="./mkdocs/">MkDocs</option>
+          <option value="./svelte/">Svelte 5</option>
+          <option value="./vue/">Vue 3</option>
+          <option value="./solid/">SolidJS</option>
+          <option value="./lit/">Lit</option>
+          <option value="./preact/">Preact</option>
+          <option value="./alpine/">Alpine.js</option>
+          <option value="./vanilla/">Vanilla</option>
+          <option value="./designs/">Design Styles</option>
+          <option value="./bootstrap/">Bootstrap</option>
+          <option value="./tailwind/">Tailwind CSS</option>
+          <option value="./bulma/">Bulma</option>
+          <option value="./pico/">Pico.css</option>
+          <option value="./daisyui/">DaisyUI</option>
+          <option value="./openprops/">Open Props</option>
+          <option value="./water/">Water.css</option>
+          <option value="./shoelace/">Shoelace</option>
+          <option value="./unocss/">UnoCSS</option>
+          <option value="./mvp/">MVP.css</option>
+          <option value="./tufte/">Tufte CSS</option>
+        </select>
         <button id="theme-toggle" class="uc-icon-btn uc-icon-btn--ghost" type="button" aria-label="テーマを切り替える">
           <svg class="when-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
@@ -63,17 +83,19 @@
       <div class="page">
         <section class="hero" aria-labelledby="hero-title">
           <p class="uc-eyebrow">UI Components</p>
-          <h1 id="hero-title">同じ部品を、4 つの作り方で。</h1>
+          <h1 id="hero-title">同じ部品を、22 の作り方と 23 のデザインで。</h1>
           <p class="hero__lead">
-            デザイントークンと CSS は 1 つ。React・Astro・MkDocs・Svelte
-            それぞれの流儀で同じ部品を組み、静的ページでもアプリでも使える形にしています。
+            デザイントークンと CSS は 1 つ。React・Vue・Svelte などのフレームワーク、Bootstrap・Tailwind・DaisyUI などの
+            CSS フレームワーク、Flat・Fluent・Material など 23 のデザインスタイルで同じ部品を組み比べられます。
           </p>
           <div class="uc-row">
             <a class="uc-btn" href="./vite/">React カタログを開く</a>
             <a class="uc-btn uc-btn--secondary" href="./astro/docs/">ドキュメントを読む</a>
           </div>
           <ul class="hero__facts">
-            <li>30 の作例</li>
+            <li>React 30 の作例</li>
+            <li>22 の構成</li>
+            <li>23 のデザインスタイル</li>
             <li>CSS 変数</li>
             <li>ライト / ダーク</li>
             <li>キーボード操作</li>
@@ -133,6 +155,221 @@
                 <p class="pattern-row__meta">向いている用途: Svelte プロダクトへの移植、比較検討</p>
               </div>
               <a class="pattern-row__link" href="./svelte/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Vue 3</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Composition API（ref / computed / watch）で組んだカタログ。単一ファイルコンポーネントに、同じ CSS
+                  とデザイントークンを当てています。
+                </p>
+                <p class="pattern-row__meta">向いている用途: Vue プロダクトへの移植、SFC の比較</p>
+              </div>
+              <a class="pattern-row__link" href="./vue/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>SolidJS</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  createSignal / createMemo の細かいリアクティビティで組み直したカタログ。JSX
+                  はほぼ React と同じ書き心地で、DOM の更新だけを Solid に任せます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: React からの移行検討、パフォーマンス比較</p>
+              </div>
+              <a class="pattern-row__link" href="./solid/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Lit</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Web Components（Custom Elements + html テンプレート）で組んだカタログ。フレームワークに依存せず、共通
+                  CSS を light DOM にそのまま当てています。
+                </p>
+                <p class="pattern-row__meta">向いている用途: フレームワーク非依存の部品、デザインシステム</p>
+              </div>
+              <a class="pattern-row__link" href="./lit/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Preact</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  React と同じ hooks を、より小さなランタイムで動かすカタログ。既存の React
+                  コンポーネントの考え方をそのまま持ち込めます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 軽量な React 互換、埋め込みウィジェット</p>
+              </div>
+              <a class="pattern-row__link" href="./preact/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Alpine.js</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  HTML に x-data / x-show / x-bind / x-model を書くだけで動くカタログ。テンプレートと状態が同じ場所にあるので、小さな画面に向きます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 既存 HTML への後付け、管理画面の小道具</p>
+              </div>
+              <a class="pattern-row__link" href="./alpine/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Vanilla HTML / CSS / TS</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  フレームワークを使わず、素の HTML・CSS・TypeScript だけで組む基準のカタログ。uc-
+                  クラスと最小限の DOM 操作で同じ操作感を再現します。
+                </p>
+                <p class="pattern-row__meta">向いている用途: CSS だけ使いたいとき、依存を増やしたくないとき</p>
+              </div>
+              <a class="pattern-row__link" href="./vanilla/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Design Styles</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Flat・Material・Fluent・Neumorphism・Glass・Brutalism から、Clay・Aurora・Blueprint・Cyberpunk・
+                  Botanical・Vaporwave・Dark Academia・Swiss Punk まで 23 スタイルで、同じ部品の配色・角丸・影・書体を見比べます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: デザインの方向性を決めるとき、スタイルの比較</p>
+              </div>
+              <a class="pattern-row__link" href="./designs/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Bootstrap 5</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  定番の CSS フレームワーク。グリッド、ボタン、フォーム、カード、モーダル、タブ、オフキャンバスを
+                  Bootstrap のクラスだけで組みます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 管理画面、素早い試作、既存チームとの共通言語</p>
+              </div>
+              <a class="pattern-row__link" href="./bootstrap/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Tailwind CSS</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  ユーティリティクラスを組み合わせて、ボタンから表までを組み立てるカタログ。ダークモードは
+                  <code>.dark</code> クラスで切り替えます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: デザインを細かく詰めたいとき、独自の見た目を作るとき</p>
+              </div>
+              <a class="pattern-row__link" href="./tailwind/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Bulma</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Flexbox ベースの CSS フレームワーク。JavaScript なしで、navbar・card・tabs・modal
+                  などをクラスだけで組みます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: CSS だけで完結させたいとき、軽量な構成</p>
+              </div>
+              <a class="pattern-row__link" href="./bulma/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Pico.css</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  クラスをほとんど書かず、セマンティックな HTML に自動でスタイルを当てるフレームワーク。
+                  小規模なサイトや文書に向きます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 小規模サイト、プロトタイプ、読み物ページ</p>
+              </div>
+              <a class="pattern-row__link" href="./pico/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>DaisyUI</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Tailwind の上に載るコンポーネントライブラリ。btn・card・modal などのクラスと、複数の
+                  <code>data-theme</code> を切り替えて使います。
+                </p>
+                <p class="pattern-row__meta">向いている用途: Tailwind で部品を早く揃えたいとき、テーマ切替</p>
+              </div>
+              <a class="pattern-row__link" href="./daisyui/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Open Props</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  色・余白・角丸・影・書体を CSS 変数として配るトークンライブラリ。最小限のクラスで、
+                  変数を差し替えて見た目を組みます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 独自のデザインシステム、トークン設計の比較</p>
+              </div>
+              <a class="pattern-row__link" href="./openprops/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Water.css</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  クラスを書かず、セマンティックな HTML に自動でスタイルを当てる CSS ライブラリ。
+                  ライトとダークの公式テーマを切り替えます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 読み物ページ、素早い文書、最小構成</p>
+              </div>
+              <a class="pattern-row__link" href="./water/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Shoelace</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  フレームワーク非依存の Web Components 集。sl-button・sl-card・sl-dialog などを、
+                  どのアプリからでも同じように使えます。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 複数フレームワークで共有する部品、デザインシステム</p>
+              </div>
+              <a class="pattern-row__link" href="./shoelace/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>UnoCSS</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  オンデマンドでユーティリティを生成する CSS エンジン。Tailwind に近いクラスを、
+                  必要な分だけ出力します。
+                </p>
+                <p class="pattern-row__meta">向いている用途: ユーティリティ CSS の比較、ビルドサイズの最適化</p>
+              </div>
+              <a class="pattern-row__link" href="./unocss/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>MVP.css</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  最小限のクラスで、すぐ使える見た目を提供する CSS。セマンティックな HTML に
+                  ボタン・フォーム・カード・表がそのまま当たります。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 小さなプロトタイプ、管理画面の下地</p>
+              </div>
+              <a class="pattern-row__link" href="./mvp/">開く</a>
+            </article>
+
+            <article class="pattern-row">
+              <h3>Tufte CSS</h3>
+              <div>
+                <p class="pattern-row__desc">
+                  Edward Tufte の書籍のような本文・余白・注釈を作るスタイル。サイドノートと
+                  マージンノートで、読み物の情報を整理します。
+                </p>
+                <p class="pattern-row__meta">向いている用途: 読み物、解説記事、注釈の多い文書</p>
+              </div>
+              <a class="pattern-row__link" href="./tufte/">開く</a>
             </article>
           </div>
         </section>

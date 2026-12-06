@@ -1,0 +1,19 @@
+{
+  "name": "@ui/unocss",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@unocss/reset": "^66.13.1",
+    "@unocss/vite": "^66.13.1",
+    "typescript": "~5.9.3",
+    "unocss": "^66.13.1",
+    "vite": "^8.4.0"
+  }
+}

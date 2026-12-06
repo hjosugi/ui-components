@@ -10,6 +10,24 @@ const patternLinks = [
   { label: "Astro", href: "../astro/" },
   { label: "MkDocs", href: "../mkdocs/" },
   { label: "Svelte", href: "../svelte/" },
+  { label: "Vue", href: "../vue/" },
+  { label: "Solid", href: "../solid/" },
+  { label: "Lit", href: "../lit/" },
+  { label: "Preact", href: "../preact/" },
+  { label: "Alpine", href: "../alpine/" },
+  { label: "Vanilla", href: "../vanilla/" },
+  { label: "Designs", href: "../designs/" },
+  { label: "Bootstrap", href: "../bootstrap/" },
+  { label: "Tailwind", href: "../tailwind/" },
+  { label: "Bulma", href: "../bulma/" },
+  { label: "Pico", href: "../pico/" },
+  { label: "DaisyUI", href: "../daisyui/" },
+  { label: "Open Props", href: "../openprops/" },
+  { label: "Water.css", href: "../water/" },
+  { label: "Shoelace", href: "../shoelace/" },
+  { label: "UnoCSS", href: "../unocss/" },
+  { label: "MVP.css", href: "../mvp/" },
+  { label: "Tufte CSS", href: "../tufte/" },
 ];
 
 function useTheme() {
@@ -217,19 +235,25 @@ export default function App() {
           </nav>
 
           <div className="sidebar__foot">
-            <p className="uc-small uc-muted">同じ CSS を 4 つの構成で。</p>
-            <div className="uc-row">
+            <p className="uc-small uc-muted">同じ CSS を 22 の構成で。</p>
+            <label className="uc-visually-hidden" htmlFor="pattern-select">
+              パターンを切り替える
+            </label>
+            <select
+              id="pattern-select"
+              className="uc-select"
+              defaultValue="./"
+              onChange={(event) => {
+                const value = event.currentTarget.value;
+                if (value) window.location.href = value;
+              }}
+            >
               {patternLinks.map((link) => (
-                <a
-                  key={link.label}
-                  className={link.current ? "uc-btn uc-btn--sm" : "uc-btn uc-btn--secondary uc-btn--sm"}
-                  href={link.href}
-                  aria-current={link.current ? "page" : undefined}
-                >
+                <option key={link.label} value={link.href}>
                   {link.label}
-                </a>
+                </option>
               ))}
-            </div>
+            </select>
             <a className="uc-small" href="https://github.com/hjosugi/ui-components">
               GitHub リポジトリ
             </a>

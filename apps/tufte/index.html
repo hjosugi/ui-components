@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Tufte CSS</title>
+    <meta name="description" content="Tufte CSS のタイポグラフィと余白で組んだ読み物中心の UI カタログ。" />
+    <meta name="theme-color" content="#fffff8" media="(prefers-color-scheme: light)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Tufte CSS" />
+    <meta property="og:description" content="Tufte CSS のタイポグラフィで組んだ読み物中心の UI カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/tufte/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body>
+    <header class="tufte-header">
+      <a class="tufte-brand" href="../">
+        <span class="tufte-brand__mark" aria-hidden="true">uc</span>
+        <span>
+          ui-components
+          <span class="tufte-brand__sub">Tufte CSS</span>
+        </span>
+      </a>
+      <label class="tufte-visually-hidden" for="pattern-select">パターンを切り替える</label>
+      <select id="pattern-select" class="tufte-select">
+        <option value="">パターンを選ぶ</option>
+        <option value="../vite/">Vite + React</option>
+        <option value="../astro/">Astro + MDX</option>
+        <option value="../mkdocs/">MkDocs</option>
+        <option value="../svelte/">Svelte 5</option>
+        <option value="../vue/">Vue 3</option>
+        <option value="../solid/">SolidJS</option>
+        <option value="../lit/">Lit</option>
+        <option value="../preact/">Preact</option>
+        <option value="../alpine/">Alpine.js</option>
+        <option value="../vanilla/">Vanilla</option>
+        <option value="../designs/">Design Styles</option>
+        <option value="../bootstrap/">Bootstrap</option>
+        <option value="../tailwind/">Tailwind CSS</option>
+        <option value="../bulma/">Bulma</option>
+        <option value="../pico/">Pico.css</option>
+        <option value="../daisyui/">DaisyUI</option>
+        <option value="../openprops/">Open Props</option>
+        <option value="../water/">Water.css</option>
+        <option value="../shoelace/">Shoelace</option>
+        <option value="../unocss/">UnoCSS</option>
+        <option value="../mvp/">MVP.css</option>
+        <option value="./" selected>Tufte CSS</option>
+      </select>
+    </header>
+
+    <main id="main">
+      <article>
+        <h1>UI Components</h1>
+        <p class="subtitle">Tufte CSS で読ませる、余白と注釈のカタログ</p>
+
+        <p>
+          Tufte CSS は、Edward Tufte の書籍のような読みやすい本文と余白を作るためのスタイルです。
+          本文の横に補足を置く
+          <label for="sn-1" class="margin-toggle sidenote-number"></label>
+          <input type="checkbox" id="sn-1" class="margin-toggle" />
+          <span class="sidenote">このように、本文を邪魔せずに補足を余白へ逃がせます。</span>
+          サイドノートや、図表の余白メモが特徴です。
+        </p>
+
+        <p>
+          ここでは読み物向けのタイポグラフィに加えて、ボタン・フォーム・表・ダイアログといった部品も
+          同じ紙面のトーンで組んでいます。
+          <label for="mn-1" class="margin-toggle">⊕</label>
+          <input type="checkbox" id="mn-1" class="margin-toggle" />
+          <span class="marginnote">見本データはスタイル確認用のサンプルです。</span>
+        </p>
+
+        <section class="tufte-section" aria-labelledby="buttons-title">
+          <h2 id="buttons-title">ボタン</h2>
+          <p class="tufte-row">
+            <button class="tufte-btn" type="button">保存する</button>
+            <button class="tufte-btn" type="button" disabled>無効</button>
+            <a class="tufte-btn" href="#main" role="button">リンクのボタン</a>
+          </p>
+        </section>
+
+        <section class="tufte-section" aria-labelledby="forms-title">
+          <h2 id="forms-title">フォーム</h2>
+          <div class="tufte-grid">
+            <label>
+              表示名
+              <input class="tufte-input" style="width: 100%" placeholder="例: hiro" />
+            </label>
+            <label>
+              プラン
+              <select class="tufte-select" style="width: 100%">
+                <option>Free</option>
+                <option selected>Team</option>
+                <option>Enterprise</option>
+              </select>
+            </label>
+            <label>
+              メモ
+              <textarea class="tufte-input" style="width: 100%" rows="2">レビューは金曜までにお願いします。</textarea>
+            </label>
+            <label>
+              パスワード
+              <input class="tufte-input" style="width: 100%" type="password" value="abc" aria-invalid="true" aria-describedby="tufte-invalid-help" />
+              <small id="tufte-invalid-help">8 文字以上で入力してください。</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="tufte-section" aria-labelledby="display-title">
+          <h2 id="display-title">表示</h2>
+          <p>
+            数値は表で比較し、増減は記号でも示します。 <mark>新着</mark> <ins>更新</ins>
+          </p>
+          <table>
+            <caption>直近のデプロイ（サンプル）</caption>
+            <thead>
+              <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" style="text-align: right">所要時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>production</td><td>成功</td><td style="text-align: right">2m 14s</td></tr>
+              <tr><td>preview</td><td>実行中</td><td style="text-align: right">—</td></tr>
+            </tbody>
+          </table>
+          <p>
+            <label for="mn-2" class="margin-toggle">⊕</label>
+            <input type="checkbox" id="mn-2" class="margin-toggle" />
+            <span class="marginnote">表の数値は読み物の例として置いています。</span>
+          </p>
+        </section>
+
+        <section class="tufte-section" aria-labelledby="navigation-title">
+          <h2 id="navigation-title">ナビゲーション</h2>
+          <nav aria-label="Breadcrumb">
+            <ul>
+              <li><a href="#main">ホーム</a></li>
+              <li><a href="#navigation-title">ナビゲーション</a></li>
+              <li><strong aria-current="page">Tufte CSS</strong></li>
+            </ul>
+          </nav>
+          <details open>
+            <summary>このカタログは何ですか？</summary>
+            <p>Tufte CSS で読み物向けの部品を組んだサンプルです。</p>
+          </details>
+        </section>
+
+        <section class="tufte-section" aria-labelledby="overlays-title">
+          <h2 id="overlays-title">オーバーレイ</h2>
+          <button id="dialog-open" class="tufte-btn" type="button">ダイアログを開く</button>
+        </section>
+      </article>
+    </main>
+
+    <footer class="tufte-footer">
+      <div class="tufte-footer__inner">
+        <span>© 2026 ui-components ・ サンプル</span>
+        <span class="tufte-row">
+          <a href="../">トップ</a>
+          <a href="../vite/">React カタログ</a>
+          <a href="../designs/">Design Styles</a>
+        </span>
+      </div>
+    </footer>
+
+    <dialog id="demo-dialog" class="tufte-dialog" aria-labelledby="demo-dialog-title">
+      <header>
+        <h2 id="demo-dialog-title" style="margin-top: 0">変更を破棄しますか？</h2>
+      </header>
+      <p>保存していない変更は失われます。</p>
+      <footer class="tufte-row" style="justify-content: flex-end">
+        <button class="tufte-btn" type="button" data-close-dialog>編集に戻る</button>
+        <button class="tufte-btn" type="button" data-close-dialog>破棄する</button>
+      </footer>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

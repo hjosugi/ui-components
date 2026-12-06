@@ -44,7 +44,7 @@ import { docsBase, patterns } from "../lib/links";
         </div>
         <div>
           <dt>共有スタイル</dt>
-          <dd>packages/styles の CSS 変数と uc- クラスを、他の 3 パターンとそのまま共有します。</dd>
+          <dd>packages/styles の CSS 変数と uc- クラスを、他のパターンとそのまま共有します。</dd>
         </div>
       </dl>
     </section>
@@ -156,15 +156,16 @@ import { docsBase, patterns } from "../lib/links";
     <section class="home-section" aria-labelledby="next">
       <h2 id="next">次に読む</h2>
       <div class="uc-row">
-        {
-          patterns
-            .filter((pattern) => !pattern.current)
-            .map((pattern) => (
-              <a class="uc-btn uc-btn--secondary" href={pattern.href}>
-                {pattern.label} パターン
-              </a>
-            ))
-        }
+        <select class="uc-select" aria-label="他のパターンを選ぶ" onchange="if (this.value) location.href = this.value">
+          <option value="">他のパターンを選ぶ</option>
+          {
+            patterns
+              .filter((pattern) => !pattern.current)
+              .map((pattern) => (
+                <option value={pattern.href}>{pattern.label}</option>
+              ))
+          }
+        </select>
         <a class="uc-btn uc-btn--ghost" href="https://github.com/hjosugi/ui-components">
           GitHub
         </a>

@@ -26,7 +26,7 @@
   <div class="uc-accordion">
     <details class="uc-accordion__item" open>
       <summary>このカタログは何ですか？</summary>
-      <div class="uc-accordion__content">同じ CSS を 4 つの構成で使うためのサンプル集です。</div>
+      <div class="uc-accordion__content">同じ CSS を 22 の構成で使うためのサンプル集です。</div>
     </details>
     <details class="uc-accordion__item">
       <summary>CSS だけでも使えますか？</summary>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Design Styles</title>
+    <meta name="description" content="同じ部品を Flat・Material・Fluent・Neumorphism・Glass・Brutalism など 23 のデザインスタイルで見比べる見本帳。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Design Styles" />
+    <meta property="og:description" content="同じ部品を 23 のデザインスタイルで見比べるカタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/designs/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

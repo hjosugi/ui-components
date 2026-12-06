@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Bootstrap 5</title>
+    <meta name="description" content="Bootstrap 5 のコンポーネントで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Bootstrap 5" />
+    <meta property="og:description" content="Bootstrap 5 のコンポーネントで組んだ UI 部品カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/bootstrap/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.bsTheme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <nav class="navbar bg-body-tertiary border-bottom sticky-top">
+      <div class="container flex-wrap gap-2">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="../">
+          <span class="badge text-bg-primary">uc</span>
+          ui-components
+          <span class="badge text-bg-secondary">Bootstrap 5</span>
+        </a>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <label class="visually-hidden" for="pattern-select">パターンを切り替える</label>
+          <select id="pattern-select" class="form-select form-select-sm" style="max-width: 12rem">
+            <option value="">パターンを選ぶ</option>
+            <option value="../vite/">Vite + React</option>
+            <option value="../astro/">Astro + MDX</option>
+            <option value="../mkdocs/">MkDocs</option>
+            <option value="../svelte/">Svelte 5</option>
+            <option value="../vue/">Vue 3</option>
+            <option value="../solid/">SolidJS</option>
+            <option value="../lit/">Lit</option>
+            <option value="../preact/">Preact</option>
+            <option value="../alpine/">Alpine.js</option>
+            <option value="../vanilla/">Vanilla</option>
+            <option value="../designs/">Design Styles</option>
+            <option value="./" selected>Bootstrap</option>
+            <option value="../tailwind/">Tailwind CSS</option>
+            <option value="../bulma/">Bulma</option>
+            <option value="../pico/">Pico.css</option>
+            <option value="../daisyui/">DaisyUI</option>
+            <option value="../openprops/">Open Props</option>
+            <option value="../water/">Water.css</option>
+            <option value="../shoelace/">Shoelace</option>
+            <option value="../unocss/">UnoCSS</option>
+            <option value="../mvp/">MVP.css</option>
+            <option value="../tufte/">Tufte CSS</option>
+          </select>
+          <button id="theme-toggle" class="btn btn-outline-secondary btn-sm" type="button">ダーク</button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main" class="container py-4 py-md-5">
+      <header class="pb-3">
+        <p class="text-uppercase text-secondary small fw-semibold mb-1">Bootstrap 5</p>
+        <h1 class="display-6 fw-bold">UI Components</h1>
+        <p class="showcase-lead">
+          Bootstrap のグリッド・ボタン・フォーム・カード・ナビゲーションをそのまま使った見本です。
+          テーマは <code>data-bs-theme</code> で切り替えます。
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-success">Bootstrap 5</span>
+          <span class="badge text-bg-primary">ダーク対応</span>
+          <span class="badge text-bg-secondary">サンプル</span>
+        </div>
+      </header>
+
+      <section class="showcase-section" aria-labelledby="buttons-title">
+        <h2 id="buttons-title" class="h4">ボタン</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <button class="btn btn-primary" type="button">保存する</button>
+          <button class="btn btn-outline-secondary" type="button">下書き</button>
+          <button class="btn btn-link" type="button">キャンセル</button>
+          <button class="btn btn-danger" type="button">削除</button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button class="btn btn-sm btn-primary" type="button">Small</button>
+          <button class="btn btn-lg btn-primary" type="button">Large</button>
+          <button class="btn btn-primary" type="button" disabled>
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>送信中
+          </button>
+          <button class="btn btn-primary" type="button" disabled>無効</button>
+        </div>
+      </section>
+
+      <section class="showcase-section" aria-labelledby="forms-title">
+        <h2 id="forms-title" class="h4">フォーム</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="demo-name">表示名</label>
+            <input id="demo-name" class="form-control" placeholder="例: hiro" />
+            <div class="form-text">こんにちは、<span id="demo-greeting">名無し</span> さん。</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="demo-plan">プラン</label>
+            <select id="demo-plan" class="form-select">
+              <option>Free</option>
+              <option selected>Team</option>
+              <option>Enterprise</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="demo-search">検索</label>
+            <div class="input-group">
+              <span class="input-group-text">@</span>
+              <input id="demo-search" class="form-control" placeholder="example" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="demo-range">音量</label>
+            <input id="demo-range" type="range" class="form-range" min="0" max="100" value="60" />
+          </div>
+          <div class="col-md-6">
+            <div class="form-check form-switch">
+              <input id="demo-switch" class="form-check-input" type="checkbox" role="switch" checked />
+              <label class="form-check-label" for="demo-switch">通知を受け取る</label>
+            </div>
+            <div class="form-check">
+              <input id="demo-check" class="form-check-input" type="checkbox" checked />
+              <label class="form-check-label" for="demo-check">メール通知</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="demo-invalid">パスワード</label>
+            <input id="demo-invalid" class="form-control is-invalid" value="abc" />
+            <div class="invalid-feedback">8 文字以上で入力してください。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase-section" aria-labelledby="display-title">
+        <h2 id="display-title" class="h4">表示</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-primary">新着</span>
+          <span class="badge text-bg-success">稼働中</span>
+          <span class="badge text-bg-warning">保留</span>
+          <span class="badge text-bg-danger">失敗</span>
+          <span class="badge rounded-pill text-bg-secondary">pill</span>
+        </div>
+
+        <div class="showcase-grid mb-4">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>週次リリース 0.8</span>
+              <span class="badge text-bg-success">準備完了</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">カードの見出し</h3>
+              <p class="card-text">Bootstrap のカードは header / body / footer を組み合わせます。</p>
+              <a class="btn btn-primary btn-sm" href="#main">開く</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p class="text-secondary small mb-1">月間利用者</p>
+              <p class="fs-3 fw-bold mb-1">12,480</p>
+              <p class="text-success small mb-0">↑ 8.2% 前月比</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive mb-4">
+          <table class="table table-striped align-middle">
+            <caption>直近のデプロイ（サンプル）</caption>
+            <thead>
+              <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="text-end">所要時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>production</td><td><span class="badge text-bg-success">成功</span></td><td class="text-end">2m 14s</td></tr>
+              <tr><td>staging</td><td><span class="badge text-bg-success">成功</span></td><td class="text-end">1m 48s</td></tr>
+              <tr><td>preview</td><td><span class="badge text-bg-warning">実行中</span></td><td class="text-end">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info" role="status">
+          <strong>お知らせ。</strong> 12月1日 02:00 からメンテナンスを行います。
+        </div>
+        <div class="progress mb-3" role="progressbar" aria-label="アップロード" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: 64%">64%</div>
+        </div>
+        <button id="toast-button" class="btn btn-outline-secondary btn-sm" type="button">Toast を表示</button>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+          <div id="demo-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+              <strong class="me-auto">保存しました</strong>
+              <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="閉じる"></button>
+            </div>
+            <div class="toast-body">変更は自動的に同期されます。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase-section" aria-labelledby="navigation-title">
+        <h2 id="navigation-title" class="h4">ナビゲーション</h2>
+
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-preview" data-bs-toggle="tab" data-bs-target="#panel-preview" type="button" role="tab" aria-controls="panel-preview" aria-selected="true">プレビュー</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-code" data-bs-toggle="tab" data-bs-target="#panel-code" type="button" role="tab" aria-controls="panel-code" aria-selected="false">コード</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-notes" data-bs-toggle="tab" data-bs-target="#panel-notes" type="button" role="tab" aria-controls="panel-notes" aria-selected="false">補足</button>
+          </li>
+        </ul>
+        <div class="tab-content mb-4">
+          <div class="tab-pane fade show active" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" tabindex="0">Bootstrap のタブで切り替わります。</div>
+          <div class="tab-pane fade" id="panel-code" role="tabpanel" aria-labelledby="tab-code" tabindex="0">data-bs-toggle="tab" で動きます。</div>
+          <div class="tab-pane fade" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" tabindex="0">キーボード操作も Bootstrap 側で扱います。</div>
+        </div>
+
+        <div class="accordion mb-4" id="demo-accordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-one" aria-expanded="true" aria-controls="collapse-one">このカタログは何ですか？</button>
+            </h3>
+            <div id="collapse-one" class="accordion-collapse collapse show" data-bs-parent="#demo-accordion">
+              <div class="accordion-body">Bootstrap で同じ部品を組んだサンプルです。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-two" aria-expanded="false" aria-controls="collapse-two">CSS だけでも使えますか？</button>
+            </h3>
+            <div id="collapse-two" class="accordion-collapse collapse" data-bs-parent="#demo-accordion">
+              <div class="accordion-body">はい。Bootstrap の CSS だけで見た目は再現できます。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-0">
+              <li class="breadcrumb-item"><a href="#main">ホーム</a></li>
+              <li class="breadcrumb-item"><a href="#navigation-title">ナビゲーション</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Bootstrap</li>
+            </ol>
+          </nav>
+          <nav aria-label="ページ送り">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><span class="page-link">‹</span></li>
+              <li class="page-item"><a class="page-link" href="#navigation-title">3</a></li>
+              <li class="page-item active" aria-current="page"><span class="page-link">4</span></li>
+              <li class="page-item"><a class="page-link" href="#navigation-title">5</a></li>
+              <li class="page-item"><a class="page-link" href="#navigation-title">›</a></li>
+            </ul>
+          </nav>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">操作</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#main">編集</a></li>
+              <li><a class="dropdown-item" href="#main">複製</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item text-danger" href="#main">削除</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase-section" aria-labelledby="overlays-title">
+        <h2 id="overlays-title" class="h4">オーバーレイ</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#demo-modal">モーダルを開く</button>
+          <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo-offcanvas">ドロワーを開く</button>
+        </div>
+      </section>
+
+      <footer class="border-top pt-3 mt-4 text-secondary small d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 ui-components ・ サンプル</span>
+        <span class="d-flex flex-wrap gap-3">
+          <a href="../">トップ</a>
+          <a href="../vite/">React カタログ</a>
+          <a href="../designs/">Design Styles</a>
+        </span>
+      </footer>
+    </main>
+
+    <div class="modal fade" id="demo-modal" tabindex="-1" aria-labelledby="demo-modal-title" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="demo-modal-title">変更を破棄しますか？</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+          </div>
+          <div class="modal-body">保存していない変更は失われます。</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">編集に戻る</button>
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">破棄する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="demo-offcanvas" aria-labelledby="demo-offcanvas-title">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title fs-5" id="demo-offcanvas-title">通知設定</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="閉じる"></button>
+      </div>
+      <div class="offcanvas-body">
+        <p class="text-secondary">受け取る通知の種類を選びます。</p>
+        <div class="form-check form-switch">
+          <input id="drawer-switch" class="form-check-input" type="checkbox" role="switch" checked />
+          <label class="form-check-label" for="drawer-switch">メール通知</label>
+        </div>
+      </div>
+      <div class="offcanvas-footer border-top p-3 d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="offcanvas">保存</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

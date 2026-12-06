@@ -61,7 +61,7 @@ function AccordionDemo() {
           title: "このカタログは何ですか？",
           content: (
             <p>
-              同じ CSS とデザイントークンを、React・Astro・MkDocs・Svelte の 4 つの構成で使うためのサンプル集です。
+              同じ CSS とデザイントークンを、React・Astro・MkDocs・Svelte・Vue・Solid・Lit・Preact・Alpine・Vanilla などの 22 の構成で使うためのサンプル集です。
             </p>
           ),
         },
@@ -256,14 +256,14 @@ export const navigationDemos: Demo[] = [
 <Accordion
   defaultOpen={["what"]}
   items={[
-    { id: "what", title: "このカタログは何ですか？", content: <p>4 つの構成のサンプル集です。</p> },
+    { id: "what", title: "このカタログは何ですか？", content: <p>22 の構成のサンプル集です。</p> },
     { id: "css", title: "CSS だけでも使えますか？", content: <p>はい。クラスを付けるだけです。</p> },
   ]}
 />`,
     html: `<div class="uc-accordion">
   <details class="uc-accordion__item" open>
     <summary>このカタログは何ですか？</summary>
-    <div class="uc-accordion__content">4 つの構成のサンプル集です。</div>
+    <div class="uc-accordion__content">22 の構成のサンプル集です。</div>
   </details>
 </div>`,
   },

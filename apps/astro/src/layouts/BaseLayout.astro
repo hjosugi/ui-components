@@ -8,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "React・Astro・MkDocs・Svelte で使える UI 部品カタログ。" } = Astro.props;
+const { title, description = "React・Vue・Svelte などのフレームワーク、Bootstrap・Tailwind・DaisyUI などの CSS フレームワーク、23 のデザインスタイルを試せる UI 部品カタログ。" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
@@ -44,13 +44,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       <div class="site-footer">
         <p>© 2026 ui-components ・ MIT License</p>
         <nav aria-label="他のパターン">
-          {
-            patterns.map((pattern) => (
-              <a href={pattern.href} aria-current={pattern.current ? "page" : undefined}>
-                {pattern.label}
-              </a>
-            ))
-          }
+          <select class="uc-select" aria-label="他のパターンを選ぶ" onchange="if (this.value) location.href = this.value">
+            {
+              patterns.map((pattern) => (
+                <option value={pattern.href} selected={pattern.current}>
+                  {pattern.label}
+                </option>
+              ))
+            }
+          </select>
         </nav>
       </div>
     </footer>

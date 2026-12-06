@@ -1,0 +1,41 @@
+@import "@picocss/pico/css/pico.min.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+.showcase-section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.showcase-lead {
+  max-width: 48rem;
+}
+
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-row > :first-child {
+  margin-right: auto;
+}
+
+.nav-row select {
+  max-width: 13rem;
+  margin-bottom: 0;
+}
+
+.table-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .showcase-section {
+    padding-block: 1.5rem;
+  }
+}

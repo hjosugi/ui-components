@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — Vanilla HTML / CSS / TS</title>
+    <meta name="description" content="フレームワークを使わず、素の HTML・CSS・TypeScript だけで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — Vanilla カタログ" />
+    <meta property="og:description" content="素の HTML・CSS・TypeScript だけで組んだ UI 部品カタログ。共通 CSS を使う。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/vanilla/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <a class="uc-skip-link" href="#main">本文へ</a>
+
+      <aside class="sidebar">
+        <div class="sidebar__inner">
+          <a class="brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">uc</span>
+            <span>
+              ui-components
+              <span class="brand__sub">Vanilla TS</span>
+            </span>
+          </a>
+
+          <div class="search">
+            <label class="uc-visually-hidden" for="filter">部品を絞り込む</label>
+            <span class="search__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.6-3.6"></path>
+              </svg>
+            </span>
+            <input id="filter" class="uc-input search__input" type="search" placeholder="部品を絞り込む" />
+            <span id="search-count" class="search__count uc-small uc-muted">29</span>
+          </div>
+
+          <button type="button" class="sidebar__toggle" id="nav-toggle" aria-expanded="false" aria-controls="sidenav">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            部品一覧
+            <span class="sidebar__toggle-count" id="nav-count">29</span>
+          </button>
+
+          <nav id="sidenav" class="sidenav" aria-label="部品一覧">
+            <div class="sidenav__group" data-group="actions">
+              <p class="sidenav__title">アクション</p>
+              <ul>
+                <li data-item="Button"><a class="sidenav__link" href="#actions">Button</a></li>
+                <li data-item="IconButton"><a class="sidenav__link" href="#actions">IconButton</a></li>
+                <li data-item="Dropdown"><a class="sidenav__link" href="#actions">Dropdown</a></li>
+              </ul>
+            </div>
+            <div class="sidenav__group" data-group="forms">
+              <p class="sidenav__title">フォーム</p>
+              <ul>
+                <li data-item="Input / Field"><a class="sidenav__link" href="#forms">Input / Field</a></li>
+                <li data-item="Checkbox / Switch"><a class="sidenav__link" href="#forms">Checkbox / Switch</a></li>
+                <li data-item="Slider"><a class="sidenav__link" href="#forms">Slider</a></li>
+                <li data-item="FileDrop"><a class="sidenav__link" href="#forms">FileDrop</a></li>
+              </ul>
+            </div>
+            <div class="sidenav__group" data-group="display">
+              <p class="sidenav__title">表示</p>
+              <ul>
+                <li data-item="Badge / Chip / Kbd"><a class="sidenav__link" href="#display">Badge / Chip / Kbd</a></li>
+                <li data-item="Avatar"><a class="sidenav__link" href="#display">Avatar</a></li>
+                <li data-item="Card"><a class="sidenav__link" href="#display">Card</a></li>
+                <li data-item="Stat / Sparkline"><a class="sidenav__link" href="#display">Stat / Sparkline</a></li>
+                <li data-item="Table"><a class="sidenav__link" href="#display">Table</a></li>
+                <li data-item="Timeline"><a class="sidenav__link" href="#display">Timeline</a></li>
+                <li data-item="DataTable"><a class="sidenav__link" href="#display">DataTable</a></li>
+                <li data-item="Description list"><a class="sidenav__link" href="#display">Description list</a></li>
+              </ul>
+            </div>
+            <div class="sidenav__group" data-group="feedback">
+              <p class="sidenav__title">フィードバック</p>
+              <ul>
+                <li data-item="Alert"><a class="sidenav__link" href="#feedback">Alert</a></li>
+                <li data-item="Toast"><a class="sidenav__link" href="#feedback">Toast</a></li>
+                <li data-item="Progress / Skeleton"><a class="sidenav__link" href="#feedback">Progress / Skeleton</a></li>
+                <li data-item="Modal"><a class="sidenav__link" href="#feedback">Modal</a></li>
+                <li data-item="Drawer"><a class="sidenav__link" href="#feedback">Drawer</a></li>
+              </ul>
+            </div>
+            <div class="sidenav__group" data-group="navigation">
+              <p class="sidenav__title">ナビゲーション</p>
+              <ul>
+                <li data-item="Tabs"><a class="sidenav__link" href="#navigation">Tabs</a></li>
+                <li data-item="Accordion"><a class="sidenav__link" href="#navigation">Accordion</a></li>
+                <li data-item="Breadcrumb / Pagination"><a class="sidenav__link" href="#navigation">Breadcrumb / Pagination</a></li>
+                <li data-item="Navbar"><a class="sidenav__link" href="#navigation">Navbar</a></li>
+                <li data-item="Stepper / Segmented"><a class="sidenav__link" href="#navigation">Stepper / Segmented</a></li>
+                <li data-item="Rating / Tooltip"><a class="sidenav__link" href="#navigation">Rating / Tooltip</a></li>
+                <li data-item="Command palette"><a class="sidenav__link" href="#navigation">Command palette</a></li>
+              </ul>
+            </div>
+            <div class="sidenav__group" data-group="layout">
+              <p class="sidenav__title">レイアウト</p>
+              <ul>
+                <li data-item="Card grid"><a class="sidenav__link" href="#layout">Card grid</a></li>
+                <li data-item="Footer"><a class="sidenav__link" href="#layout">Footer</a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <div class="sidebar__foot">
+            <p class="uc-small uc-muted">同じ CSS を 22 の構成で。</p>
+            <label class="uc-visually-hidden" for="pattern-select">パターンを切り替える</label>
+            <select id="pattern-select" class="uc-select" onchange="if (this.value) location.href = this.value">
+              <option value="../vite/">Vite + React</option>
+              <option value="../astro/">Astro + MDX</option>
+              <option value="../mkdocs/">MkDocs</option>
+              <option value="../svelte/">Svelte 5</option>
+              <option value="../vue/">Vue 3</option>
+              <option value="../solid/">SolidJS</option>
+              <option value="../lit/">Lit</option>
+              <option value="../preact/">Preact</option>
+              <option value="../alpine/">Alpine.js</option>
+              <option value="./" selected>Vanilla</option>
+              <option value="../designs/">Design Styles</option>
+              <option value="../bootstrap/">Bootstrap</option>
+              <option value="../tailwind/">Tailwind CSS</option>
+              <option value="../bulma/">Bulma</option>
+              <option value="../pico/">Pico.css</option>
+              <option value="../daisyui/">DaisyUI</option>
+              <option value="../openprops/">Open Props</option>
+              <option value="../water/">Water.css</option>
+              <option value="../shoelace/">Shoelace</option>
+              <option value="../unocss/">UnoCSS</option>
+              <option value="../mvp/">MVP.css</option>
+              <option value="../tufte/">Tufte CSS</option>
+            </select>
+            <a class="uc-small" href="https://github.com/hjosugi/ui-components">GitHub リポジトリ</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar__inner">
+            <div class="uc-row">
+              <span class="uc-badge uc-badge--accent">Vanilla TS</span>
+              <span class="uc-small uc-muted"><span id="top-count">29</span> components</span>
+            </div>
+            <div class="uc-row">
+              <button id="theme-toggle" class="uc-icon-btn uc-icon-btn--ghost" type="button" aria-label="テーマを切り替える">
+                <svg class="when-light" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+                </svg>
+                <svg class="when-dark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main id="main" class="content">
+          <div id="top" class="content__inner">
+            <header class="hero">
+              <p class="uc-eyebrow">パターン 10 ・ Vanilla HTML / CSS / TS</p>
+              <h1>UI Components</h1>
+              <p class="hero__lead">
+                フレームワークを使わず、素の HTML・CSS・TypeScript だけで組んだカタログです。共通の uc-
+                クラスと CSS 変数だけを使い、状態は小さな DOM 操作で管理します。
+              </p>
+              <div class="uc-row">
+                <span class="uc-badge uc-badge--success">フレームワークなし</span>
+                <span class="uc-badge">DOM 操作</span>
+                <span class="uc-badge">共通 CSS</span>
+              </div>
+            </header>
+
+            <section id="actions" class="group" data-section="actions" aria-labelledby="actions-title">
+              <div class="group__head">
+                <h2 id="actions-title">アクション</h2>
+                <span class="uc-small uc-muted">3 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Button / IconButton / Dropdown</h3>
+                    <p class="demo__desc">クラスを付けるだけで見た目が決まる。Dropdown だけ小さな DOM 操作で開閉する。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-3)">
+                    <div class="uc-row">
+                      <button class="uc-btn">保存する</button>
+                      <button class="uc-btn uc-btn--secondary">下書き</button>
+                      <button class="uc-btn uc-btn--ghost">キャンセル</button>
+                      <button class="uc-btn uc-btn--danger">削除</button>
+                    </div>
+                    <div class="uc-row">
+                      <button class="uc-icon-btn" type="button" aria-label="検索">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                          <circle cx="11" cy="11" r="7"></circle>
+                          <path d="m20 20-3.6-3.6"></path>
+                        </svg>
+                      </button>
+                      <button class="uc-icon-btn" type="button" aria-label="通知">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                          <path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"></path>
+                          <path d="M10 20a2 2 0 0 0 4 0"></path>
+                        </svg>
+                      </button>
+                      <div class="uc-dropdown">
+                        <button class="uc-btn uc-btn--secondary" id="dropdown-toggle" type="button" aria-haspopup="menu" aria-expanded="false">
+                          操作
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                          </svg>
+                        </button>
+                        <ul class="uc-menu" id="dropdown-menu" role="menu" hidden>
+                          <li role="none"><button class="uc-menu__item" role="menuitem" type="button" data-action="編集">編集</button></li>
+                          <li role="none"><button class="uc-menu__item" role="menuitem" type="button" data-action="複製">複製</button></li>
+                          <li role="none"><button class="uc-menu__item" role="menuitem" type="button" data-action="アーカイブ">アーカイブ</button></li>
+                        </ul>
+                      </div>
+                      <span class="uc-small uc-muted">最後の操作: <span id="last-action">なし</span></span>
+                    </div>
+                    <div class="uc-row">
+                      <button class="uc-btn" type="button" disabled aria-busy="true">
+                        <span class="uc-spinner" aria-hidden="true"></span>送信中
+                      </button>
+                      <button class="uc-btn uc-btn--lg">Large</button>
+                      <button class="uc-btn uc-btn--sm">Small</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="forms" class="group" data-section="forms" aria-labelledby="forms-title">
+              <div class="group__head">
+                <h2 id="forms-title">フォーム</h2>
+                <span class="uc-small uc-muted">4 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">入力と選択</h3>
+                    <p class="demo__desc">input イベントで小さく更新する。フォーム部品はネイティブ要素のまま。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-grid" style="--uc-grid-min: 16rem">
+                    <div class="uc-field">
+                      <label class="uc-label" for="vanilla-name">表示名</label>
+                      <input id="vanilla-name" class="uc-input" placeholder="例: hiro" />
+                      <span class="uc-help">プロフィールに表示されます。</span>
+                    </div>
+                    <div class="uc-field">
+                      <label class="uc-label" for="vanilla-plan">プラン</label>
+                      <select id="vanilla-plan" class="uc-select">
+                        <option value="free">Free</option>
+                        <option value="team" selected>Team</option>
+                        <option value="enterprise">Enterprise</option>
+                      </select>
+                    </div>
+                    <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-4)">
+                      <label class="uc-choice">
+                        <input type="checkbox" checked />
+                        <span class="uc-choice__text">
+                          <span>メール通知</span>
+                          <span class="uc-choice__hint">重要な更新だけを受け取る</span>
+                        </span>
+                      </label>
+                      <label class="uc-switch">
+                        <input id="vanilla-notify" type="checkbox" role="switch" checked />
+                        <span class="uc-switch__track" aria-hidden="true"></span>
+                        <span>通知を受け取る</span>
+                      </label>
+                      <div>
+                        <label class="uc-label" for="vanilla-volume">音量</label>
+                        <div class="uc-slider">
+                          <input id="vanilla-volume" type="range" min="0" max="100" value="60" />
+                          <span class="uc-slider__value" aria-hidden="true"><span id="volume-value">60</span>%</span>
+                        </div>
+                      </div>
+                      <p class="uc-small uc-muted" id="greeting">こんにちは、名無し さん。通知は オン です。</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">FileDrop</h3>
+                    <p class="demo__desc">クリックでもドラッグ &amp; ドロップでも選択できる。ネイティブの input を土台にする。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <label class="uc-dropzone">
+                    <span class="uc-dropzone__icon" aria-hidden="true">↑</span>
+                    <span class="uc-dropzone__title">ファイルを選択</span>
+                    <span class="uc-dropzone__hint">クリックまたはドラッグ &amp; ドロップ</span>
+                    <input type="file" class="uc-visually-hidden" multiple accept="image/*,.pdf" />
+                  </label>
+                </div>
+              </article>
+            </section>
+
+            <section id="display" class="group" data-section="display" aria-labelledby="display-title">
+              <div class="group__head">
+                <h2 id="display-title">表示</h2>
+                <span class="uc-small uc-muted">8 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Badge / Avatar / Card / Stat</h3>
+                    <p class="demo__desc">読み物向けの部品。マークアップだけで完結する。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-4)">
+                    <div class="uc-row">
+                      <span class="uc-badge">下書き</span>
+                      <span class="uc-badge uc-badge--accent">新着</span>
+                      <span class="uc-badge uc-badge--success"><span class="uc-badge__dot" aria-hidden="true"></span>稼働中</span>
+                      <span class="uc-badge uc-badge--warning">保留</span>
+                      <span class="uc-badge uc-badge--danger">失敗</span>
+                      <span class="uc-chip">Vanilla</span>
+                      <kbd class="uc-kbd">Ctrl</kbd>
+                    </div>
+                    <div class="uc-row">
+                      <span class="uc-avatar uc-avatar--lg" title="Hiro Sugi">HS</span>
+                      <span class="uc-avatar" title="Mina Sato">MS</span>
+                      <span class="uc-avatar uc-avatar--sm" title="Ken Ito">KI</span>
+                    </div>
+                    <div class="uc-grid" style="--uc-grid-min: 12rem">
+                      <div class="uc-stat">
+                        <span class="uc-stat__label">月間利用者</span>
+                        <span class="uc-stat__value">12,480</span>
+                        <span class="uc-stat__delta uc-stat__delta--up">↑ 8.2%</span>
+                        <span class="uc-stat__hint">前月比</span>
+                      </div>
+                      <div class="uc-stat">
+                        <span class="uc-stat__label">直近 14 日のセッション</span>
+                        <svg class="uc-sparkline" viewBox="0 0 100 48" preserveAspectRatio="none" role="img" aria-label="セッション推移">
+                          <polygon class="uc-sparkline__area" points="0,48 0,38 8,36 16,39 24,33 32,28 40,31 48,25 56,28 64,22 72,19 80,22 88,16 96,18 100,13 100,48"></polygon>
+                          <polyline class="uc-sparkline__line" points="0,38 8,36 16,39 24,33 32,28 40,31 48,25 56,28 64,22 72,19 80,22 88,16 96,18 100,13" vector-effect="non-scaling-stroke"></polyline>
+                        </svg>
+                      </div>
+                    </div>
+                    <article class="uc-card uc-card--raised" style="max-width: 26rem">
+                      <div class="uc-card__header">
+                        <div>
+                          <h4 class="uc-card__title">週次リリース 0.8</h4>
+                          <p class="uc-card__subtitle">2026年11月29日 10:00 公開予定</p>
+                        </div>
+                        <span class="uc-badge uc-badge--success">準備完了</span>
+                      </div>
+                      <div class="uc-card__body">ナビゲーションとフォーム部品の改善を含みます。</div>
+                      <div class="uc-card__footer">
+                        <button class="uc-btn uc-btn--ghost uc-btn--sm">差分を見る</button>
+                        <button class="uc-btn uc-btn--sm">リリースノート</button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Table / Timeline / Description list</h3>
+                    <p class="demo__desc">比較と履歴のための静的部品。数値列は右揃えにする。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-5)">
+                    <div class="uc-table-wrap">
+                      <table class="uc-table uc-table--striped">
+                        <caption>直近のデプロイ</caption>
+                        <thead>
+                          <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="uc-table__num">所要時間</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td>production</td><td><span class="uc-badge uc-badge--success">成功</span></td><td class="uc-table__num">2m 14s</td></tr>
+                          <tr><td>preview</td><td><span class="uc-badge uc-badge--warning">実行中</span></td><td class="uc-table__num">—</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <ol class="uc-timeline">
+                      <li class="uc-timeline__item">
+                        <span class="uc-timeline__time">09:40</span>
+                        <p class="uc-timeline__title">レビュー依頼</p>
+                        <p class="uc-timeline__body">2 名に通知しました。</p>
+                      </li>
+                      <li class="uc-timeline__item">
+                        <span class="uc-timeline__time">14:20</span>
+                        <p class="uc-timeline__title">main にマージ</p>
+                        <p class="uc-timeline__body">デプロイを開始します。</p>
+                      </li>
+                    </ol>
+                    <dl class="uc-desc">
+                      <dt>リリース</dt>
+                      <dd>0.8.0（2026年11月29日）</dd>
+                      <dt>破壊的変更</dt>
+                      <dd>なし</dd>
+                      <dt>ロールバック</dt>
+                      <dd>タグ 0.7.3 に戻すだけです。</dd>
+                    </dl>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">DataTable</h3>
+                    <p class="demo__desc">見出しを押すと並び替え。aria-sort と矢印の両方で状態を示す。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-table-wrap">
+                    <table class="uc-table" id="deploy-table">
+                      <caption>直近のデプロイ（見出しを押すと並び替え）</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" data-key="env"><button class="uc-table__sort" type="button">環境<span class="uc-table__sort-icon" aria-hidden="true">↕</span></button></th>
+                          <th scope="col" data-key="status"><button class="uc-table__sort" type="button">状態<span class="uc-table__sort-icon" aria-hidden="true">↕</span></button></th>
+                          <th scope="col" data-key="minutes" class="uc-table__num"><button class="uc-table__sort" type="button">所要時間<span class="uc-table__sort-icon" aria-hidden="true">↕</span></button></th>
+                          <th scope="col" data-key="updated"><button class="uc-table__sort" type="button">更新<span class="uc-table__sort-icon" aria-hidden="true">↕</span></button></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-env="production" data-status="成功" data-minutes="134" data-updated="11-29 14:20"><td>production</td><td><span class="uc-badge uc-badge--success">成功</span></td><td class="uc-table__num">134s</td><td>11-29 14:20</td></tr>
+                        <tr data-env="staging" data-status="成功" data-minutes="108" data-updated="11-29 12:05"><td>staging</td><td><span class="uc-badge uc-badge--success">成功</span></td><td class="uc-table__num">108s</td><td>11-29 12:05</td></tr>
+                        <tr data-env="preview" data-status="実行中" data-minutes="0" data-updated="11-29 15:40"><td>preview</td><td><span class="uc-badge uc-badge--warning">実行中</span></td><td class="uc-table__num">—</td><td>11-29 15:40</td></tr>
+                        <tr data-env="nightly" data-status="失敗" data-minutes="52" data-updated="11-29 03:10"><td>nightly</td><td><span class="uc-badge uc-badge--danger">失敗</span></td><td class="uc-table__num">52s</td><td>11-29 03:10</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="feedback" class="group" data-section="feedback" aria-labelledby="feedback-title">
+              <div class="group__head">
+                <h2 id="feedback-title">フィードバック</h2>
+                <span class="uc-small uc-muted">5 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Alert / Toast / Progress / Skeleton</h3>
+                    <p class="demo__desc">表示の出し分けは hidden 属性と小さな DOM 操作だけで。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-4)">
+                    <div class="uc-alert uc-alert--info" role="status">
+                      <span class="uc-alert__icon" aria-hidden="true">i</span>
+                      <div class="uc-alert__body">
+                        <h4 class="uc-alert__title">メンテナンスのお知らせ</h4>
+                        <p>12月1日 02:00 から 30 分ほど、一部の API が利用できません。</p>
+                      </div>
+                    </div>
+                    <div class="uc-row">
+                      <button class="uc-btn uc-btn--secondary" id="toast-toggle" type="button">Toast を閉じる</button>
+                    </div>
+                    <div class="uc-toast-stack" id="toast">
+                      <div class="uc-toast uc-toast--success" role="status">
+                        <div class="uc-toast__body">
+                          <p class="uc-toast__title">保存しました</p>
+                          変更は自動的に同期されます。
+                        </div>
+                        <button class="uc-toast__close" type="button" aria-label="閉じる" id="toast-close">×</button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="uc-small uc-muted">アップロード 64%</p>
+                      <div class="uc-progress" role="progressbar" aria-label="アップロード" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+                        <div class="uc-progress__bar" style="width: 64%"></div>
+                      </div>
+                    </div>
+                    <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-2)">
+                      <span class="uc-skeleton" aria-hidden="true"></span>
+                      <span class="uc-skeleton" style="width: 70%" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Modal / Drawer</h3>
+                    <p class="demo__desc">dialog なので、Escape とフォーカスの閉じ込めはブラウザ標準。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-row">
+                    <button class="uc-btn uc-btn--danger" type="button" data-open-dialog="modal">削除の確認を開く</button>
+                    <button class="uc-btn" type="button" data-open-dialog="drawer">通知設定を開く</button>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="navigation" class="group" data-section="navigation" aria-labelledby="navigation-title">
+              <div class="group__head">
+                <h2 id="navigation-title">ナビゲーション</h2>
+                <span class="uc-small uc-muted">7 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Tabs</h3>
+                    <p class="demo__desc">矢印キー・Home・End で移動できるタブ。hidden 属性と aria 属性を切り替える。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-tabs">
+                    <div class="uc-tablist" role="tablist" aria-label="Vanilla の例">
+                      <button type="button" role="tab" class="uc-tab" data-tab="preview" aria-selected="true" tabindex="0">プレビュー</button>
+                      <button type="button" role="tab" class="uc-tab" data-tab="code" aria-selected="false" tabindex="-1">コード</button>
+                      <button type="button" role="tab" class="uc-tab" data-tab="notes" aria-selected="false" tabindex="-1">補足</button>
+                    </div>
+                    <div role="tabpanel" class="uc-tabpanel" data-panel="preview" tabindex="0">Vanilla の DOM 操作で切り替わるタブです。</div>
+                    <div role="tabpanel" class="uc-tabpanel" data-panel="code" tabindex="0" hidden>hidden 属性と aria-selected を切り替えるだけです。</div>
+                    <div role="tabpanel" class="uc-tabpanel" data-panel="notes" tabindex="0" hidden>フレームワークのランタイムはありません。</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Accordion / Breadcrumb / Pagination</h3>
+                    <p class="demo__desc">details と nav をそのまま使う。ページ送りだけ DOM で動かす。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-5)">
+                    <div class="uc-accordion">
+                      <details class="uc-accordion__item" open>
+                        <summary>このカタログは何ですか？</summary>
+                        <div class="uc-accordion__content">同じ CSS を 22 の構成で使うためのサンプル集です。</div>
+                      </details>
+                      <details class="uc-accordion__item">
+                        <summary>CSS だけでも使えますか？</summary>
+                        <div class="uc-accordion__content">はい。uc- クラスを付けるだけで動作します。</div>
+                      </details>
+                    </div>
+                    <div class="uc-row">
+                      <nav class="uc-breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                          <li><a href="#top">ホーム</a></li>
+                          <li><a href="#navigation">ナビゲーション</a></li>
+                          <li><span aria-current="page">Vanilla</span></li>
+                        </ol>
+                      </nav>
+                      <nav aria-label="ページ送り">
+                        <ul class="uc-pagination">
+                          <li><button class="uc-pagination__link" type="button" aria-label="前のページ" data-page="prev">‹</button></li>
+                          <li><button class="uc-pagination__link" type="button" data-page="3">3</button></li>
+                          <li><button class="uc-pagination__link" type="button" data-page="4" aria-current="page">4</button></li>
+                          <li><button class="uc-pagination__link" type="button" data-page="5">5</button></li>
+                          <li><button class="uc-pagination__link" type="button" aria-label="次のページ" data-page="next">›</button></li>
+                        </ul>
+                      </nav>
+                      <span class="uc-small uc-muted">ページ <span id="page-value">4</span></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Navbar / Stepper / Segmented / Rating</h3>
+                    <p class="demo__desc">現在地・手順・選択状態を aria 属性でも示す。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-5)">
+                    <header class="uc-navbar">
+                      <a class="uc-navbar__brand" href="#top">Acme Console</a>
+                      <nav aria-label="メイン">
+                        <ul class="uc-navbar__nav">
+                          <li><a class="uc-navbar__link" href="#top" aria-current="page">概要</a></li>
+                          <li><a class="uc-navbar__link" href="#navigation">デプロイ</a></li>
+                          <li><a class="uc-navbar__link" href="#layout">設定</a></li>
+                        </ul>
+                      </nav>
+                      <div class="uc-navbar__actions">
+                        <button class="uc-icon-btn uc-icon-btn--ghost" aria-label="通知">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                            <path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"></path>
+                            <path d="M10 20a2 2 0 0 0 4 0"></path>
+                          </svg>
+                        </button>
+                        <span class="uc-avatar uc-avatar--sm" title="Hiro Sugi">HS</span>
+                      </div>
+                    </header>
+                    <ol class="uc-stepper" id="stepper">
+                      <li class="uc-stepper__step uc-stepper__step--done"><span class="uc-stepper__marker" aria-hidden="true">✓</span>プラン</li>
+                      <li class="uc-stepper__step" aria-current="step"><span class="uc-stepper__marker" aria-hidden="true">2</span>支払い</li>
+                      <li class="uc-stepper__step"><span class="uc-stepper__marker" aria-hidden="true">3</span>確認</li>
+                    </ol>
+                    <div class="uc-row">
+                      <button class="uc-btn uc-btn--secondary uc-btn--sm" type="button" id="step-prev">戻る</button>
+                      <button class="uc-btn uc-btn--sm" type="button" id="step-next">次へ</button>
+                    </div>
+                    <div class="uc-segmented" role="group" aria-label="表示密度">
+                      <button class="uc-segmented__option" type="button" data-segment="compact" aria-pressed="false">コンパクト</button>
+                      <button class="uc-segmented__option" type="button" data-segment="comfortable" aria-pressed="true">標準</button>
+                      <button class="uc-segmented__option" type="button" data-segment="relaxed" aria-pressed="false">ゆったり</button>
+                    </div>
+                    <div class="uc-row">
+                      <div class="uc-rating" role="group" aria-label="満足度: 4 / 5">
+                        <button class="uc-rating__star" type="button" data-rating="1" aria-pressed="true" aria-label="1 / 5">★</button>
+                        <button class="uc-rating__star" type="button" data-rating="2" aria-pressed="true" aria-label="2 / 5">★</button>
+                        <button class="uc-rating__star" type="button" data-rating="3" aria-pressed="true" aria-label="3 / 5">★</button>
+                        <button class="uc-rating__star" type="button" data-rating="4" aria-pressed="true" aria-label="4 / 5">★</button>
+                        <button class="uc-rating__star" type="button" data-rating="5" aria-pressed="false" aria-label="5 / 5">★</button>
+                        <span class="uc-rating__value"><span id="rating-value">4</span>/5</span>
+                      </div>
+                      <span class="uc-tooltip" data-tooltip="この操作は取り消せません">
+                        <button class="uc-btn uc-btn--secondary" type="button">削除</button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Command palette</h3>
+                    <p class="demo__desc">Ctrl + K で開く検索付きコマンド一覧。矢印キー・Enter・Escape に対応する。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-row">
+                    <button class="uc-btn uc-btn--secondary" type="button" id="command-open">
+                      コマンドを開く <kbd class="uc-kbd">Ctrl K</kbd>
+                    </button>
+                    <span class="uc-small uc-muted">最後の実行: <span id="last-command">なし</span></span>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <section id="layout" class="group" data-section="layout" aria-labelledby="layout-title">
+              <div class="group__head">
+                <h2 id="layout-title">レイアウト</h2>
+                <span class="uc-small uc-muted">2 部品</span>
+              </div>
+              <article class="demo">
+                <div class="demo__head">
+                  <div>
+                    <h3 class="demo__title">Card grid / Footer</h3>
+                    <p class="demo__desc">auto-fit のグリッドと、ページ末尾の補助リンク。</p>
+                  </div>
+                </div>
+                <div class="demo__preview">
+                  <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-5)">
+                    <div class="uc-grid" style="--uc-grid-min: 14rem">
+                      <article class="uc-card uc-card--interactive">
+                        <div class="uc-card__header">
+                          <div>
+                            <h4 class="uc-card__title">Buttons</h4>
+                            <p class="uc-card__subtitle">主操作と副操作を分ける。</p>
+                          </div>
+                          <span class="uc-badge uc-badge--outline">Vanilla</span>
+                        </div>
+                        <div class="uc-card__footer"><button class="uc-btn uc-btn--ghost uc-btn--sm" type="button">例を見る →</button></div>
+                      </article>
+                      <article class="uc-card uc-card--interactive">
+                        <div class="uc-card__header">
+                          <div>
+                            <h4 class="uc-card__title">Forms</h4>
+                            <p class="uc-card__subtitle">入力と検証の状態を揃える。</p>
+                          </div>
+                          <span class="uc-badge uc-badge--outline">Vanilla</span>
+                        </div>
+                        <div class="uc-card__footer"><button class="uc-btn uc-btn--ghost uc-btn--sm" type="button">例を見る →</button></div>
+                      </article>
+                      <article class="uc-card uc-card--interactive">
+                        <div class="uc-card__header">
+                          <div>
+                            <h4 class="uc-card__title">Tables</h4>
+                            <p class="uc-card__subtitle">比較しやすい列と数値。</p>
+                          </div>
+                          <span class="uc-badge uc-badge--outline">Vanilla</span>
+                        </div>
+                        <div class="uc-card__footer"><button class="uc-btn uc-btn--ghost uc-btn--sm" type="button">例を見る →</button></div>
+                      </article>
+                    </div>
+                    <footer class="uc-footer">
+                      <div class="uc-row" style="justify-content: space-between">
+                        <span>© 2026 ui-components</span>
+                        <span class="uc-row" style="--uc-row-gap: var(--uc-space-4)">
+                          <a href="../vite/">React</a>
+                          <a href="../astro/">Astro</a>
+                          <a href="../mkdocs/">MkDocs</a>
+                          <a href="../svelte/">Svelte</a>
+                          <a href="../vue/">Vue</a>
+                          <a href="../solid/">Solid</a>
+                          <a href="../lit/">Lit</a>
+                          <a href="../preact/">Preact</a>
+                          <a href="../alpine/">Alpine</a>
+                          <a href="../designs/">Designs</a>
+                          <a href="../bootstrap/">Bootstrap</a>
+                          <a href="../tailwind/">Tailwind</a>
+                          <a href="../bulma/">Bulma</a>
+                          <a href="../pico/">Pico</a>
+                        </span>
+                      </div>
+                    </footer>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <div class="uc-empty" id="empty-state" hidden>
+              <span class="uc-empty__icon" aria-hidden="true">?</span>
+              <h3 class="uc-empty__title">該当する部品がありません</h3>
+              <p class="uc-empty__text">別のキーワードで絞り込むか、検索をクリアしてください。</p>
+              <div class="uc-empty__actions">
+                <button class="uc-btn uc-btn--secondary" type="button" id="search-clear">検索をクリア</button>
+              </div>
+            </div>
+
+            <footer class="content__foot uc-small uc-muted">
+              <p>素の HTML・CSS・TypeScript で状態を管理し、CSS は packages/styles を共有しています。</p>
+            </footer>
+          </div>
+        </main>
+      </div>
+
+      <dialog class="uc-modal" id="modal" aria-labelledby="vanilla-modal-title">
+        <div class="uc-modal__header">
+          <h2 id="vanilla-modal-title" class="uc-modal__title">このプロジェクトを削除しますか？</h2>
+          <button class="uc-icon-btn uc-icon-btn--sm uc-icon-btn--ghost" type="button" aria-label="閉じる" data-close-dialog>×</button>
+        </div>
+        <div class="uc-modal__body">
+          <p class="uc-muted">削除すると、デプロイ履歴と環境変数もすべて失われます。この操作は取り消せません。</p>
+        </div>
+        <div class="uc-modal__footer">
+          <button class="uc-btn uc-btn--ghost" type="button" data-close-dialog>キャンセル</button>
+          <button class="uc-btn uc-btn--danger" type="button" data-close-dialog>削除する</button>
+        </div>
+      </dialog>
+
+      <dialog class="uc-drawer" id="drawer" aria-labelledby="vanilla-drawer-title">
+        <div class="uc-drawer__header">
+          <h2 id="vanilla-drawer-title" class="uc-drawer__title">通知設定</h2>
+          <button class="uc-icon-btn uc-icon-btn--sm uc-icon-btn--ghost" type="button" aria-label="閉じる" data-close-dialog>×</button>
+        </div>
+        <div class="uc-drawer__body">
+          <div class="uc-stack" style="--uc-stack-gap: var(--uc-space-4)">
+            <p class="uc-muted">受け取る通知の種類を選びます。設定はこの端末に保存されます。</p>
+            <label class="uc-switch">
+              <input type="checkbox" role="switch" checked />
+              <span class="uc-switch__track" aria-hidden="true"></span>
+              <span>メール通知</span>
+            </label>
+            <dl class="uc-desc">
+              <dt>送信元</dt>
+              <dd>notifications@example.com</dd>
+              <dt>頻度</dt>
+              <dd>重要な更新のみ</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="uc-drawer__footer">
+          <button class="uc-btn uc-btn--ghost" type="button" data-close-dialog>キャンセル</button>
+          <button class="uc-btn" type="button" data-close-dialog>保存</button>
+        </div>
+      </dialog>
+
+      <dialog class="uc-command" id="command" aria-labelledby="vanilla-command-title">
+        <h2 id="vanilla-command-title" class="uc-visually-hidden">コマンドパレット</h2>
+        <div class="uc-command__search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
+          </svg>
+          <input id="command-input" class="uc-command__input" type="text" placeholder="コマンドを検索" aria-label="コマンドパレット" aria-controls="command-list" role="combobox" aria-expanded="true" aria-autocomplete="list" />
+        </div>
+        <ul id="command-list" class="uc-command__list" role="listbox" aria-label="コマンドパレット">
+          <li role="presentation"><button class="uc-command__item" type="button" role="option" data-label="デプロイを開始"><span>デプロイを開始</span><span class="uc-command__hint">production</span></button></li>
+          <li role="presentation"><button class="uc-command__item" type="button" role="option" data-label="ログを開く"><span>ログを開く</span><span class="uc-command__hint">直近 1 時間</span></button></li>
+          <li role="presentation"><button class="uc-command__item" type="button" role="option" data-label="メンバーを招待"><span>メンバーを招待</span><span class="uc-command__hint">メール</span></button></li>
+          <li role="presentation"><button class="uc-command__item" type="button" role="option" data-label="設定を開く"><span>設定を開く</span></button></li>
+        </ul>
+        <p class="uc-command__empty" id="command-empty" hidden>一致するコマンドがありません。</p>
+        <div class="uc-command__footer">
+          <span>↑↓ 移動</span>
+          <span>Enter 実行</span>
+          <span>Esc 閉じる</span>
+        </div>
+      </dialog>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

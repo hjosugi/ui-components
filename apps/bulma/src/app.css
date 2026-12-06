@@ -1,0 +1,30 @@
+@import "bulma/css/bulma.min.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+.showcase-section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--bulma-border-weak);
+}
+
+.showcase-lead {
+  max-width: 48rem;
+}
+
+.demo-modal.is-active {
+  display: flex;
+}
+
+.table td.is-num,
+.table th.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .showcase-section {
+    padding-block: 1.5rem;
+  }
+}

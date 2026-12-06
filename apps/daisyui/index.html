@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Components — DaisyUI</title>
+    <meta name="description" content="DaisyUI のコンポーネントと Tailwind ユーティリティで組んだ UI 部品カタログ。" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UI Components — DaisyUI" />
+    <meta property="og:description" content="DaisyUI のコンポーネントで組んだ UI 部品カタログ。" />
+    <meta property="og:url" content="https://hjosugi.github.io/ui-components/daisyui/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      try {
+        var theme = localStorage.getItem("uc-daisyui-theme") || localStorage.getItem("uc-theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body class="bg-base-200 text-base-content">
+    <header class="sticky top-0 z-40 border-b border-base-300 bg-base-100">
+      <div class="navbar mx-auto max-w-5xl flex-wrap gap-2 px-4">
+        <a class="btn btn-ghost gap-2 px-1 text-lg font-bold" href="../">
+          <span class="badge badge-primary">uc</span>
+          ui-components
+          <span class="badge badge-secondary">DaisyUI</span>
+        </a>
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <label class="sr-only" for="pattern-select">パターンを切り替える</label>
+          <select id="pattern-select" class="select select-bordered select-sm">
+            <option value="">パターンを選ぶ</option>
+            <option value="../vite/">Vite + React</option>
+            <option value="../astro/">Astro + MDX</option>
+            <option value="../mkdocs/">MkDocs</option>
+            <option value="../svelte/">Svelte 5</option>
+            <option value="../vue/">Vue 3</option>
+            <option value="../solid/">SolidJS</option>
+            <option value="../lit/">Lit</option>
+            <option value="../preact/">Preact</option>
+            <option value="../alpine/">Alpine.js</option>
+            <option value="../vanilla/">Vanilla</option>
+            <option value="../designs/">Design Styles</option>
+            <option value="../bootstrap/">Bootstrap</option>
+            <option value="../tailwind/">Tailwind CSS</option>
+            <option value="../bulma/">Bulma</option>
+            <option value="../pico/">Pico.css</option>
+            <option value="./" selected>DaisyUI</option>
+            <option value="../openprops/">Open Props</option>
+            <option value="../water/">Water.css</option>
+            <option value="../shoelace/">Shoelace</option>
+            <option value="../unocss/">UnoCSS</option>
+            <option value="../mvp/">MVP.css</option>
+            <option value="../tufte/">Tufte CSS</option>
+          </select>
+          <label class="sr-only" for="theme-select">テーマ</label>
+          <select id="theme-select" class="select select-bordered select-sm">
+            <option value="light">light</option>
+            <option value="dark">dark</option>
+            <option value="cupcake">cupcake</option>
+            <option value="corporate">corporate</option>
+            <option value="dracula">dracula</option>
+            <option value="forest">forest</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto max-w-5xl px-4 py-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider opacity-60">DaisyUI</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight">UI Components</h1>
+        <p class="mt-3 opacity-80">
+          DaisyUI のコンポーネントクラスと Tailwind のユーティリティを組み合わせた見本です。
+          テーマは <code class="rounded bg-base-300 px-1">data-theme</code> で切り替えます。
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="badge badge-primary">DaisyUI 5</span>
+          <span class="badge badge-secondary">Tailwind v4</span>
+          <span class="badge badge-outline">サンプル</span>
+        </div>
+      </header>
+
+      <section class="mt-10 border-t border-base-300 pt-6" aria-labelledby="buttons-title">
+        <h2 id="buttons-title" class="text-xl font-semibold">ボタン</h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button class="btn btn-primary" type="button">保存する</button>
+          <button class="btn btn-outline" type="button">下書き</button>
+          <button class="btn btn-ghost" type="button">キャンセル</button>
+          <button class="btn btn-error" type="button">削除</button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <button class="btn btn-primary btn-sm" type="button">Small</button>
+          <button class="btn btn-primary btn-lg" type="button">Large</button>
+          <button class="btn btn-primary" type="button" disabled><span class="loading loading-spinner loading-sm"></span>送信中</button>
+          <button class="btn btn-primary" type="button" disabled>無効</button>
+        </div>
+      </section>
+
+      <section class="mt-10 border-t border-base-300 pt-6" aria-labelledby="forms-title">
+        <h2 id="forms-title" class="text-xl font-semibold">フォーム</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <label class="form-control w-full">
+            <span class="label-text mb-1">表示名</span>
+            <input class="input input-bordered w-full" placeholder="例: hiro" />
+          </label>
+          <label class="form-control w-full">
+            <span class="label-text mb-1">プラン</span>
+            <select class="select select-bordered w-full">
+              <option>Free</option>
+              <option selected>Team</option>
+              <option>Enterprise</option>
+            </select>
+          </label>
+          <label class="form-control w-full">
+            <span class="label-text mb-1">メモ</span>
+            <textarea class="textarea textarea-bordered" rows="2">レビューは金曜までにお願いします。</textarea>
+          </label>
+          <div class="flex flex-col gap-3">
+            <label class="label cursor-pointer justify-start gap-3">
+              <input type="checkbox" class="toggle toggle-primary" checked />
+              <span class="label-text">通知を受け取る</span>
+            </label>
+            <label class="label cursor-pointer justify-start gap-3">
+              <input type="checkbox" class="checkbox checkbox-primary" checked />
+              <span class="label-text">メール通知</span>
+            </label>
+            <input type="range" class="range range-primary" min="0" max="100" value="60" />
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10 border-t border-base-300 pt-6" aria-labelledby="display-title">
+        <h2 id="display-title" class="text-xl font-semibold">表示</h2>
+        <div class="mt-4 flex flex-wrap gap-2 text-xs">
+          <span class="badge badge-primary">新着</span>
+          <span class="badge badge-success">稼働中</span>
+          <span class="badge badge-warning">保留</span>
+          <span class="badge badge-error">失敗</span>
+          <span class="badge badge-outline">outline</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div class="card-body">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="card-title">カードの見出し</h3>
+                <span class="badge badge-secondary">Sample</span>
+              </div>
+              <p class="opacity-80">DaisyUI のカードは card / card-body / card-actions で組みます。</p>
+              <div class="card-actions justify-end">
+                <button class="btn btn-primary btn-sm" type="button">開く</button>
+              </div>
+            </div>
+          </div>
+          <div class="stats border border-base-300 bg-base-100 shadow-sm">
+            <div class="stat">
+              <div class="stat-title">月間利用者</div>
+              <div class="stat-value text-primary">12,480</div>
+              <div class="stat-desc text-success">↑ 8.2% 前月比</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="table table-zebra">
+            <caption class="sr-only">直近のデプロイ（サンプル）</caption>
+            <thead>
+              <tr><th scope="col">環境</th><th scope="col">状態</th><th scope="col" class="text-right">所要時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>production</td><td><span class="badge badge-success">成功</span></td><td class="text-right tabular-nums">2m 14s</td></tr>
+              <tr><td>preview</td><td><span class="badge badge-warning">実行中</span></td><td class="text-right tabular-nums">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info mt-4" role="status">
+          <span><strong>お知らせ。</strong> 12月1日 02:00 からメンテナンスを行います。</span>
+        </div>
+        <progress class="progress progress-primary mt-3" value="64" max="100">64%</progress>
+      </section>
+
+      <section class="mt-10 border-t border-base-300 pt-6" aria-labelledby="navigation-title">
+        <h2 id="navigation-title" class="text-xl font-semibold">ナビゲーション</h2>
+
+        <div class="tabs tabs-border mt-4" role="tablist" aria-label="DaisyUI の例">
+          <button class="tab tab-active" data-tab="preview" type="button" role="tab" aria-selected="true">プレビュー</button>
+          <button class="tab" data-tab="code" type="button" role="tab" aria-selected="false">コード</button>
+          <button class="tab" data-tab="notes" type="button" role="tab" aria-selected="false">補足</button>
+        </div>
+        <div class="mt-3 text-sm opacity-80">
+          <div data-panel="preview" role="tabpanel">DaisyUI のタブで切り替わります。</div>
+          <div data-panel="code" role="tabpanel" hidden>クラスを付け替えるだけで状態を表現します。</div>
+          <div data-panel="notes" role="tabpanel" hidden>テーマは data-theme で切り替えます。</div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <div class="breadcrumbs text-sm">
+            <ul>
+              <li><a href="#main">ホーム</a></li>
+              <li><a href="#navigation-title">ナビゲーション</a></li>
+              <li>DaisyUI</li>
+            </ul>
+          </div>
+          <div class="join">
+            <button class="join-item btn btn-sm" type="button" aria-label="前のページ">‹</button>
+            <button class="join-item btn btn-sm" type="button">3</button>
+            <button class="join-item btn btn-sm btn-active" type="button" aria-current="page">4</button>
+            <button class="join-item btn btn-sm" type="button">5</button>
+            <button class="join-item btn btn-sm" type="button" aria-label="次のページ">›</button>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline btn-sm" type="button" tabindex="0">操作</button>
+            <ul class="menu dropdown-content z-10 mt-2 w-40 rounded-box border border-base-300 bg-base-100 p-2 shadow">
+              <li><a href="#main">編集</a></li>
+              <li><a href="#main">複製</a></li>
+              <li><a href="#main">アーカイブ</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10 border-t border-base-300 pt-6" aria-labelledby="overlays-title">
+        <h2 id="overlays-title" class="text-xl font-semibold">オーバーレイ</h2>
+        <button id="modal-open" class="btn btn-error mt-4" type="button">モーダルを開く</button>
+      </section>
+
+      <footer class="mt-10 flex flex-wrap justify-between gap-2 border-t border-base-300 pt-4 text-sm opacity-70">
+        <span>© 2026 ui-components ・ サンプル</span>
+        <span class="flex flex-wrap gap-4">
+          <a class="link link-hover" href="../">トップ</a>
+          <a class="link link-hover" href="../vite/">React カタログ</a>
+          <a class="link link-hover" href="../designs/">Design Styles</a>
+        </span>
+      </footer>
+    </main>
+
+    <dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title">
+      <div class="modal-box">
+        <h2 class="text-lg font-bold" id="demo-modal-title">変更を破棄しますか？</h2>
+        <p class="py-4">保存していない変更は失われます。</p>
+        <div class="modal-action">
+          <button class="btn" type="button" data-close-modal>編集に戻る</button>
+          <button class="btn btn-error" type="button" data-close-modal>破棄する</button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop">
+        <button type="submit">close</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

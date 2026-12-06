@@ -93,6 +93,24 @@
     { label: "Astro", href: "../astro/" },
     { label: "MkDocs", href: "../mkdocs/" },
     { label: "Svelte", href: "./", current: true },
+    { label: "Vue", href: "../vue/" },
+    { label: "Solid", href: "../solid/" },
+    { label: "Lit", href: "../lit/" },
+    { label: "Preact", href: "../preact/" },
+    { label: "Alpine", href: "../alpine/" },
+    { label: "Vanilla", href: "../vanilla/" },
+    { label: "Designs", href: "../designs/" },
+    { label: "Bootstrap", href: "../bootstrap/" },
+    { label: "Tailwind", href: "../tailwind/" },
+    { label: "Bulma", href: "../bulma/" },
+    { label: "Pico", href: "../pico/" },
+    { label: "DaisyUI", href: "../daisyui/" },
+    { label: "Open Props", href: "../openprops/" },
+    { label: "Water.css", href: "../water/" },
+    { label: "Shoelace", href: "../shoelace/" },
+    { label: "UnoCSS", href: "../unocss/" },
+    { label: "MVP.css", href: "../mvp/" },
+    { label: "Tufte CSS", href: "../tufte/" },
   ];
 </script>
 
@@ -184,14 +202,20 @@
       </nav>
 
       <div class="sidebar__foot">
-        <p class="uc-small uc-muted">同じ CSS を 4 つの構成で。</p>
-        <div class="uc-row">
+        <p class="uc-small uc-muted">同じ CSS を 22 の構成で。</p>
+        <label class="uc-visually-hidden" for="pattern-select">パターンを切り替える</label>
+        <select
+          class="uc-select"
+          id="pattern-select"
+          onchange={(event) => {
+            const value = event.currentTarget.value;
+            if (value) window.location.href = value;
+          }}
+        >
           {#each patterns as pattern (pattern.label)}
-            <a class={pattern.current ? "uc-btn uc-btn--sm" : "uc-btn uc-btn--secondary uc-btn--sm"} href={pattern.href} aria-current={pattern.current ? "page" : undefined}>
-              {pattern.label}
-            </a>
+            <option value={pattern.href} selected={pattern.current}>{pattern.label}</option>
           {/each}
-        </div>
+        </select>
         <a class="uc-small" href="https://github.com/hjosugi/ui-components">GitHub リポジトリ</a>
       </div>
     </div>
@@ -541,7 +565,7 @@
                     <div class="uc-accordion">
                       <details class="uc-accordion__item" open>
                         <summary>このカタログは何ですか？</summary>
-                        <div class="uc-accordion__content">同じ CSS を 4 つの構成で使うためのサンプル集です。</div>
+                        <div class="uc-accordion__content">同じ CSS を 22 の構成で使うためのサンプル集です。</div>
                       </details>
                       <details class="uc-accordion__item">
                         <summary>CSS だけでも使えますか？</summary>
