@@ -3,3 +3,9 @@ packages:
   - apps/*
 minimumReleaseAgeExclude:
   - preact@11.3.0
+# Security floors for transitive dependencies.
+overrides:
+  "css-select@<7.0.0": 7.0.0
+  "css-what@<8.1.0": 8.1.0
+  "domutils@<4.1.0": 4.1.0
+  "parse5@>=7.0.0 <8.1.1": 8.1.1
