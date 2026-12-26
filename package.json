@@ -1,6 +1,6 @@
 {
   "name": "ui-components",
-  "version": "0.2.0",
+  "version": "0.2.1-alpha.1",
   "private": true,
   "type": "module",
   "description": "UI components gallery in twenty-two patterns: 10 JS/vanilla builds, 11 CSS frameworks, and a 23-style design gallery.",
